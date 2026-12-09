@@ -367,6 +367,15 @@
                             <span data-i18n="qual.card2Btn">Weryfikacja dyplomu MSc (University of Oxford)</span>
                             <span>↗</span>
                         </a>
+                        <button type="button" data-qual-doc="ugMgrPol" data-i18n="qual.card2UgPolBtn" class="open-qual-doc-btn px-3.5 py-2 rounded-xl bg-ivory-warm hover:bg-gold/20 text-oxford text-xs font-bold border border-oxford/20 transition-all">
+                            Dyplom mgr filologii polskiej UG →
+                        </button>
+                        <button type="button" data-qual-doc="ugMgrAng" data-i18n="qual.card2UgAngBtn" class="open-qual-doc-btn px-3.5 py-2 rounded-xl bg-ivory-warm hover:bg-gold/20 text-oxford text-xs font-bold border border-oxford/20 transition-all">
+                            Dyplom mgr filologii angielskiej UG →
+                        </button>
+                        <button type="button" data-qual-doc="umcs" data-i18n="qual.card2UmcsBtn" class="open-qual-doc-btn px-3.5 py-2 rounded-xl bg-ivory-warm hover:bg-gold/20 text-oxford text-xs font-bold border border-oxford/20 transition-all">
+                            Świadectwo studiów podyplomowych UMCS →
+                        </button>
                     </div>
                 </div>
 
@@ -422,6 +431,9 @@
                     <div class="pt-3 flex flex-wrap gap-2">
                         <button type="button" data-qual-doc="not" data-i18n="qual.card4Btn" class="open-qual-doc-btn px-3.5 py-2 rounded-xl bg-oxford hover:bg-oxford-light text-ivory text-xs font-bold transition-all">
                             Zaświadczenie FSNT-NOT nr 11625 →
+                        </button>
+                        <button type="button" data-qual-doc="techWet" data-i18n="qual.card4BtnVet" class="open-qual-doc-btn px-3.5 py-2 rounded-xl bg-ivory-warm hover:bg-gold/20 text-oxford text-xs font-bold border border-oxford/20 transition-all">
+                            Dyplom Technik Weterynarii →
                         </button>
                         <button type="button" data-qual-doc="cid" data-i18n="qual.card4BtnCid" class="open-qual-doc-btn px-3.5 py-2 rounded-xl bg-ivory-warm hover:bg-gold/20 text-oxford text-xs font-bold border border-oxford/20 transition-all">
                             Certyfikat CID/564/2021 →
@@ -834,7 +846,19 @@
 
                         <div>
                             <label data-i18n="form.lblFile" class="block text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Załącz dokument do wyceny (PDF, JPG, DOCX)</label>
-                            <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" class="w-full px-3.5 py-2.5 rounded-xl border border-dashed border-oxford/30 bg-ivory/40 text-xs text-ink-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-oxford file:text-ivory file:font-semibold hover:file:bg-oxford-light">
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-oxford/35 bg-ivory/40 hover:bg-ivory-warm text-xs font-bold text-oxford transition-all">
+                                    <span>📄</span>
+                                    <span data-i18n="form.btnPickFile">Wybierz plik (PDF, JPG, DOCX)</span>
+                                    <input id="form-input-file" type="file" multiple accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden">
+                                </label>
+                                <label class="sm:w-auto cursor-pointer flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-oxford hover:bg-oxford-light text-gold-light text-xs font-bold border border-gold/50 transition-all shadow-sm">
+                                    <span>📷</span>
+                                    <span data-i18n="form.btnTakePhoto">Zrób zdjęcie dokumentu</span>
+                                    <input id="form-input-camera" type="file" accept="image/*" capture="environment" class="hidden">
+                                </label>
+                            </div>
+                            <p id="form-file-status" class="hidden mt-1.5 text-xs font-medium text-oxford bg-ivory-warm px-3 py-1.5 rounded-lg border border-oxford/15"></p>
                         </div>
 
                         <div>
@@ -1034,6 +1058,9 @@
                     'qual.card2Kicker': 'Wykształcenie wyższe',
                     'qual.card2List': `<li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">Master of Science in Applied Linguistics for Language Teaching</strong> (University of Oxford)</span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">mgr filologii polskiej</strong> (Uniwersytet Gdański)</span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">mgr filologii angielskiej o specjalizacji translatorycznej</strong> (Uniwersytet Gdański)</span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Studia podyplomowe <strong class="text-oxford">Prawo dla tłumaczy przysięgłych i specjalistycznych</strong> (UMCS)</span></li>`,
                     'qual.card2Btn': 'Weryfikacja dyplomu MSc (University of Oxford)',
+                    'qual.card2UgPolBtn': 'Dyplom mgr filologii polskiej UG →',
+                    'qual.card2UgAngBtn': 'Dyplom mgr filologii angielskiej UG →',
+                    'qual.card2UmcsBtn': 'Świadectwo studiów podyplomowych UMCS →',
                     'qual.card3Kicker': 'Kwalifikacje międzynarodowe',
                     'qual.card3List': `<li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">Diploma in Translation (Level 7)</strong> — specjalizacja: <strong class="text-oxford">Technology &amp; Science</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Członkostwo <strong class="text-oxford">Chartered Institute of Linguists</strong> (MCIL, Chartered Linguist)</span></li>`,
                     'qual.card3PdfBtn': 'Dyplom DipTrans Level 7 (PDF) →',
@@ -1042,6 +1069,7 @@
                     'qual.card4Title': 'Wykształcenie i kwalifikacje zawodowe',
                     'qual.card4List': `<li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Dyplom zawodowy: <strong class="text-oxford">Technik Weterynarii</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Dyplom zawodowy: <strong class="text-oxford">Technik Pszczelarz</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">Certyfikowany Inspektor Drzew nr CID/564/2021</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">Tłumacz Techniczny FSNT-NOT nr 11625</strong> (specjalności: Przemysły różne; Medycyna, ochrona zdrowia, farmacja, weterynaria; Zagadnienia ogólne techniczne)</span></li>`,
                     'qual.card4Btn': 'Zaświadczenie FSNT-NOT nr 11625 →',
+                    'qual.card4BtnVet': 'Dyplom Technik Weterynarii →',
                     'qual.card4BtnCid': 'Certyfikat CID/564/2021 →',
                     'spec.kicker': 'Dziedziny praktyki',
                     'spec.title': 'Specjalizacje Naukowe, Techniczne, Medyczne i Językoznawcze',
@@ -1109,7 +1137,9 @@
                     'form.optLang1': 'Polski → Angielski (PL → EN)',
                     'form.optLang2': 'Angielski → Polski (EN → PL)',
                     'form.optLang3': 'Oba kierunki (EN ↔ PL)',
-                    'form.lblFile': 'Załącz dokument do wyceny (PDF, JPG, DOCX)',
+                    'form.lblFile': 'Załącz dokument lub zrób zdjęcie do wyceny',
+                    'form.btnPickFile': 'Wybierz plik (PDF, JPG, DOCX)',
+                    'form.btnTakePhoto': 'Zrób zdjęcie dokumentu',
                     'form.lblMsg': 'Wiadomość / preferowany sposób odbioru',
                     'form.rodo': 'Wyrażam zgodę na przetwarzanie moich danych osobowych przez Centrum Języków Obcych i Tłumaczeń KOTO (Adriana Wacewicz-Chorosz) w celu przygotowania wyceny i obsługi zapytania zgodnie z <button type="button" class="open-privacy-modal font-semibold text-oxford underline decoration-gold">Polityką Prywatności (RODO)</button>.',
                     'form.submit': 'Wyślij zapytanie o wycenę',
@@ -1158,6 +1188,9 @@
                     'qual.card2Kicker': 'Higher Education',
                     'qual.card2List': `<li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">Master of Science in Applied Linguistics for Language Teaching</strong> (University of Oxford)</span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">MA in Polish Philology</strong> (University of Gdańsk)</span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">MA in English Philology — Translation Studies Specialisation</strong> (University of Gdańsk)</span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Postgraduate Studies in <strong class="text-oxford">Law for Sworn and Specialist Translators</strong> (Maria Curie-Skłodowska University, UMCS)</span></li>`,
                     'qual.card2Btn': 'Verify MSc Degree (University of Oxford)',
+                    'qual.card2UgPolBtn': 'MA in Polish Philology Diploma (UG) →',
+                    'qual.card2UgAngBtn': 'MA in English Philology Diploma (UG) →',
+                    'qual.card2UmcsBtn': 'UMCS Postgraduate Diploma →',
                     'qual.card3Kicker': 'International Qualifications',
                     'qual.card3List': `<li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">Diploma in Translation (Level 7)</strong> — Specialisation: <strong class="text-oxford">Technology &amp; Science</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Member of the <strong class="text-oxford">Chartered Institute of Linguists</strong> (MCIL, Chartered Linguist)</span></li>`,
                     'qual.card3PdfBtn': 'DipTrans Level 7 Diploma (PDF) →',
@@ -1166,6 +1199,7 @@
                     'qual.card4Title': 'Vocational Education & Professional Qualifications',
                     'qual.card4List': `<li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Vocational Diploma: <strong class="text-oxford">Veterinary Technician</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span>Vocational Diploma: <strong class="text-oxford">Apiculture (Beekeeping) Technician</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">Certified Tree Inspector No. CID/564/2021</strong></span></li><li class="flex items-start gap-2"><span class="text-gold-dark font-bold shrink-0">•</span><span><strong class="text-oxford">FSNT-NOT Technical Translator No. 11625</strong> (Specialisations: Miscellaneous Industries; Medicine, Healthcare, Pharmacy &amp; Veterinary Science; General Engineering)</span></li>`,
                     'qual.card4Btn': 'FSNT-NOT Certificate No. 11625 →',
+                    'qual.card4BtnVet': 'Veterinary Technician Diploma →',
                     'qual.card4BtnCid': 'Certificate CID/564/2021 →',
                     'spec.kicker': 'Areas of Practice',
                     'spec.title': 'Scientific, Technical, Medical & Linguistic Specialisations',
@@ -1233,7 +1267,9 @@
                     'form.optLang1': 'Polish → English (PL → EN)',
                     'form.optLang2': 'English → Polish (EN → PL)',
                     'form.optLang3': 'Both Directions (EN ↔ PL)',
-                    'form.lblFile': 'Attach Document for Quote (PDF, JPG, DOCX)',
+                    'form.lblFile': 'Attach Document or Take a Photo for Quote',
+                    'form.btnPickFile': 'Choose File (PDF, JPG, DOCX)',
+                    'form.btnTakePhoto': 'Take a Photo',
                     'form.lblMsg': 'Message / Preferred Delivery Method',
                     'form.rodo': 'I consent to the processing of my personal data by KOTO Foreign Languages and Translation Centre (Adriana Wacewicz-Chorosz) for the purpose of preparing a quote and handling my enquiry in accordance with the <button type="button" class="open-privacy-modal font-semibold text-oxford underline decoration-gold">Privacy Policy (GDPR)</button>.',
                     'form.submit': 'Send Quote Request',
@@ -1290,8 +1326,158 @@
                 });
             });
 
-            // Podgląd dyplomu DipTrans, zaświadczenia FSNT-NOT nr 11625, certyfikatu CID/564/2021 oraz zaświadczenia Członka Zwyczajnego PT TEPIS
+            // Podgląd dyplomu DipTrans, zaświadczenia FSNT-NOT nr 11625, certyfikatu CID/564/2021, dyplomu Technika Weterynarii, dyplomów mgr UG, świadectwa UMCS oraz zaświadczenia Członka Zwyczajnego PT TEPIS
             function getQualCertData(docKey) {
+                if (docKey === 'techWet') {
+                    if (currentLang === 'en') {
+                        return {
+                            title: 'Vocational Diploma – Veterinary Technician (324002) & Europass Supplement',
+                            issuer: 'Regional Examination Board in Gdańsk (OKE w Gdańsku)',
+                            year: 'Gdańsk • 15 Oct 2026 • Diploma No. DZ/11023467/26 (EQF Level 4 • Final Score: 88%)',
+                            documents: [
+                                {
+                                    label: 'Vocational Diploma – Veterinary Technician 324002 (OKE Gdańsk, 15 Oct 2026)',
+                                    fileUrl: 'tech-wet-2026-1.jpg',
+                                    fileType: 'image',
+                                    summary: 'State Vocational Diploma issued by the Regional Examination Board in Gdańsk (No. DZ/11023467/26, Gdańsk, 15 October 2026): occupation Veterinary Technician (324002), final exam score: 88% (Polish Qualifications Framework / EQF Level 4).'
+                                },
+                                {
+                                    label: 'Vocational Diploma Supplement (Europass) – English Version (Pages 1–2)',
+                                    fileUrl: 'tech-wet-supl-en-1.jpg',
+                                    fileUrls: ['tech-wet-supl-en-1.jpg', 'tech-wet-supl-en-2.jpg'],
+                                    fileType: 'image',
+                                    summary: 'Official Europass Vocational Diploma Supplement No. DZ/11023467/26 in English (qualifications ROL.11 Rearing and insemination of animals & ROL.12 Performance of auxiliary activities in veterinary, EQF Level 4, ISCED 354).'
+                                },
+                                {
+                                    label: 'Suplement do dyplomu zawodowego (Europass) – wersja polska (str. 1–2)',
+                                    fileUrl: 'tech-wet-supl-2026-1.jpg',
+                                    fileUrls: ['tech-wet-supl-2026-1.jpg', 'tech-wet-supl-2026-2.jpg'],
+                                    fileType: 'image',
+                                    summary: 'Suplement Europass do dyplomu zawodowego nr DZ/11023467/26 w języku polskim (kwalifikacje ROL.11. Prowadzenie chowu i inseminacji zwierząt oraz ROL.12. Wykonywanie weterynaryjnych czynności pomocniczych, PRK IV / ERK 4).'
+                                }
+                            ]
+                        };
+                    }
+                    return {
+                        title: 'Dyplom zawodowy – Technik weterynarii (324002) oraz Suplement Europass',
+                        issuer: 'Okręgowa Komisja Egzaminacyjna w Gdańsku',
+                        year: 'Gdańsk • 15.10.2026 r. • Nr DZ/11023467/26 (PRK IV • Wynik końcowy: 88%)',
+                        documents: [
+                            {
+                                label: 'Dyplom zawodowy – Technik weterynarii 324002 (OKE Gdańsk, 15.10.2026 r.)',
+                                fileUrl: 'tech-wet-2026-1.jpg',
+                                fileType: 'image',
+                                summary: 'Państwowy dyplom zawodowy wydany przez Okręgową Komisję Egzaminacyjną w Gdańsku (Nr DZ/11023467/26, Gdańsk, 15 października 2026 r.): zawód Technik weterynarii 324002, końcowy wynik egzaminów zawodowych: 88% punktów możliwych do uzyskania (poziom IV Polskiej Ramy Kwalifikacji).'
+                            },
+                            {
+                                label: 'Suplement do dyplomu zawodowego (Europass) – wersja polska (str. 1–2)',
+                                fileUrl: 'tech-wet-supl-2026-1.jpg',
+                                fileUrls: ['tech-wet-supl-2026-1.jpg', 'tech-wet-supl-2026-2.jpg'],
+                                fileType: 'image',
+                                summary: 'Suplement Europass do dyplomu zawodowego nr DZ/11023467/26 (kwalifikacje ROL.11. Prowadzenie chowu i inseminacji zwierząt oraz ROL.12. Wykonywanie weterynaryjnych czynności pomocniczych, PRK IV / ERK 4, ISCED 354).'
+                            },
+                            {
+                                label: 'Vocational Diploma Supplement (Europass) – wersja angielska (str. 1–2)',
+                                fileUrl: 'tech-wet-supl-en-1.jpg',
+                                fileUrls: ['tech-wet-supl-en-1.jpg', 'tech-wet-supl-en-2.jpg'],
+                                fileType: 'image',
+                                summary: 'Oficjalny anglojęzyczny suplement Europass do dyplomu zawodowego nr DZ/11023467/26 (Veterinary technician 324002, EQF Level 4, ISCED 354).'
+                            }
+                        ]
+                    };
+                }
+                if (docKey === 'ugMgrPol') {
+                    if (currentLang === 'en') {
+                        return {
+                            title: 'MA Diploma in Polish Philology – Media and Public Relations Specialisation',
+                            issuer: 'University of Gdańsk (Uniwersytet Gdański)',
+                            year: 'Gdańsk • 14 Jul 2020 • Diploma No. 209469 (EQF Level 7)',
+                            documents: [
+                                {
+                                    label: 'MA Diploma in Polish Philology – Media & PR Specialisation (University of Gdańsk, 14 Jul 2020)',
+                                    fileUrl: 'UG-mgr-fil-pol-2020.jpg',
+                                    fileType: 'image',
+                                    summary: 'Second-cycle (Master’s) degree diploma issued by the University of Gdańsk (No. 209469, Gdańsk, 14 July 2020): Polish Philology, Media and PR specialisation, discipline: literary studies, final grade: very good (Polish Qualifications Framework / EQF Level 7).'
+                                }
+                            ]
+                        };
+                    }
+                    return {
+                        title: 'Dyplom ukończenia studiów drugiego stopnia – Filologia polska (specjalność media i PR)',
+                        issuer: 'Uniwersytet Gdański w Gdańsku',
+                        year: 'Gdańsk • 14.07.2020 r. • Nr dyplomu 209469 (PRK VII)',
+                        documents: [
+                            {
+                                label: 'Dyplom mgr filologii polskiej o specjalności media i PR (Uniwersytet Gdański, 14.07.2020 r.)',
+                                fileUrl: 'UG-mgr-fil-pol-2020.jpg',
+                                fileType: 'image',
+                                summary: 'Dyplom ukończenia stacjonarnych studiów drugiego stopnia na Uniwersytecie Gdańskim (Nr dyplomu 209469, Gdańsk, 14 lipca 2020 r.): kierunek filologia polska, specjalność media i PR, dyscyplina: literaturoznawstwo, wynik studiów: bardzo dobry (poziom VII Polskiej Ramy Kwalifikacji).'
+                            }
+                        ]
+                    };
+                }
+                if (docKey === 'ugMgrAng') {
+                    if (currentLang === 'en') {
+                        return {
+                            title: 'MA Diploma in English Philology – Translation Studies Specialisation',
+                            issuer: 'University of Gdańsk (Uniwersytet Gdański)',
+                            year: 'Gdańsk • 12 Oct 2022 • Diploma No. 222400 (EQF Level 7)',
+                            documents: [
+                                {
+                                    label: 'MA Diploma in English Philology – Translation Studies Specialisation (University of Gdańsk, 12 Oct 2022)',
+                                    fileUrl: 'UG-mgr-fil-ang-trans-2022.jpg',
+                                    fileType: 'image',
+                                    summary: 'Second-cycle (Master’s) degree diploma issued by the University of Gdańsk (No. 222400, Gdańsk, 12 October 2022): English Philology, Translation Studies specialisation, discipline: linguistics, final grade: very good (Polish Qualifications Framework / EQF Level 7).'
+                                }
+                            ]
+                        };
+                    }
+                    return {
+                        title: 'Dyplom ukończenia studiów drugiego stopnia – Filologia angielska (specjalność translatoryczna)',
+                        issuer: 'Uniwersytet Gdański w Gdańsku',
+                        year: 'Gdańsk • 12.10.2022 r. • Nr dyplomu 222400 (PRK VII)',
+                        documents: [
+                            {
+                                label: 'Dyplom mgr filologii angielskiej o specjalności translatorycznej (Uniwersytet Gdański, 12.10.2022 r.)',
+                                fileUrl: 'UG-mgr-fil-ang-trans-2022.jpg',
+                                fileType: 'image',
+                                summary: 'Dyplom ukończenia stacjonarnych studiów drugiego stopnia na Uniwersytecie Gdańskim (Nr dyplomu 222400, Gdańsk, 12 października 2022 r.): kierunek filologia angielska, specjalność translatoryczna, dyscyplina: językoznawstwo, wynik ukończenia studiów: bardzo dobry (poziom VII Polskiej Ramy Kwalifikacji).'
+                            }
+                        ]
+                    };
+                }
+                if (docKey === 'umcs') {
+                    if (currentLang === 'en') {
+                        return {
+                            title: 'Postgraduate Diploma – Law for Sworn and Specialist Translators',
+                            issuer: 'Maria Curie-Skłodowska University in Lublin (UMCS), Faculty of Humanities',
+                            year: 'Lublin • 28 Jul 2021 • Certificate No. 36364/2021',
+                            documents: [
+                                {
+                                    label: 'Certificate of Completion of Postgraduate Studies – Law for Sworn and Specialist Translators (UMCS, 2021)',
+                                    fileUrl: 'UMCS-prawo-TPiS-2021-1.jpg',
+                                    fileUrls: ['UMCS-prawo-TPiS-2021-1.jpg', 'UMCS-prawo-TPiS-2021-2.jpg'],
+                                    fileType: 'image',
+                                    summary: 'Certificate No. 36364/2021 issued by the Faculty of Humanities, Maria Curie-Skłodowska University in Lublin (28 July 2021): 2-semester postgraduate studies “Law for Sworn and Specialist Translators” (208 contact hours, 38 ECTS, 24 subjects, final grade: good plus).'
+                                }
+                            ]
+                        };
+                    }
+                    return {
+                        title: 'Świadectwo ukończenia studiów podyplomowych – Prawo dla tłumaczy przysięgłych i specjalistycznych',
+                        issuer: 'Uniwersytet Marii Curie-Skłodowskiej w Lublinie (UMCS), Wydział Humanistyczny',
+                        year: 'Lublin • 28.07.2021 r. • Nr świadectwa 36364/2021',
+                        documents: [
+                            {
+                                label: 'Świadectwo ukończenia studiów podyplomowych UMCS (Nr 36364/2021, 28.07.2021 r.)',
+                                fileUrl: 'UMCS-prawo-TPiS-2021-1.jpg',
+                                fileUrls: ['UMCS-prawo-TPiS-2021-1.jpg', 'UMCS-prawo-TPiS-2021-2.jpg'],
+                                fileType: 'image',
+                                summary: 'Świadectwo ukończenia 2-semestralnych studiów podyplomowych na Wydziale Humanistycznym Uniwersytetu Marii Curie-Skłodowskiej w Lublinie (Nr 36364/2021, 28 lipca 2021 r., wynik: dobry plus, 208 godzin zajęć, 38 punktów ECTS, 24 przedmioty prawnicze i translatoryczne).'
+                            }
+                        ]
+                    };
+                }
                 if (docKey === 'diptrans') {
                     if (currentLang === 'en') {
                         return {
@@ -1822,7 +2008,7 @@
                     },
                     {
                         title: 'Szkolenia branżowe: arborystyka i pszczelarstwo',
-                        issuer: 'Arboricultural Association • Instytut Drzewa • Pszczeli Raj',
+                        issuer: 'Arboricultural Association • Instytut Drzewa • DendroArbo • Spinus / UŚ • Pszczeli Raj',
                         year: 'Szkolenia branżowe',
                         badgeText: 'Arborystyka i pszczelarstwo',
                         subgroups: ['Wszystkie', 'Arborystyka / Dendrologia', 'Pszczelarstwo'],
@@ -1854,6 +2040,13 @@
                                 fileUrl: 'AA-Major-Oak-2026.pdf',
                                 fileType: 'pdf',
                                 summary: 'Certyfikat Arboricultural Association (1.5 AA CPD Hours, 04.11.2026): „The Major Oak – Legends never die”.'
+                            },
+                            {
+                                group: 'Arborystyka / Dendrologia',
+                                label: 'DendroArbo / Warszawski Dendrolog: Zrozumieć drzewa – nomenklatura botaniczna i nazewnictwo uprawne (8 godz., Gdańsk, 31.03.2026)',
+                                fileUrl: 'dendroarbo-2026.jpg',
+                                fileType: 'image',
+                                summary: 'Certyfikat uczestnictwa w szkoleniu DendroArbo – Mateusz Korbik / Warszawski Dendrolog (Nr N/4/03/2026, Gdańsk, 31.03.2026, 8 godz.): „Zrozumieć drzewa – nomenklatura botaniczna i nazewnictwo uprawne” (ICN Madrid Code oraz ICNCP).'
                             },
                             {
                                 group: 'Arborystyka / Dendrologia',
@@ -1889,6 +2082,13 @@
                                 fileUrl: 'inic-arboryst-Inst-Drzewa-2023.jpg',
                                 fileType: 'image',
                                 summary: 'Zaświadczenie Instytutu Drzewa (Wrocław, 28.02.2023, seria Instytut Drzewa ONLINE): „Nie tylko wojna: inicjatywy na rzecz arborystyki w Ukrainie”.'
+                            },
+                            {
+                                group: 'Arborystyka / Dendrologia',
+                                label: 'Instytut Drzewa: Zielonym do góry – czyli o tym jak sadzić drzewa (17.01.2023)',
+                                fileUrl: 'zielonym-instytut-drzewa-2023.jpg',
+                                fileType: 'image',
+                                summary: 'Zaświadczenie Instytutu Drzewa (Wrocław, 31.01.2023, seria Instytut Drzewa ONLINE, wykład z 17.01.2023): „Zielonym do góry – czyli o tym jak sadzić drzewa”.'
                             },
                             {
                                 group: 'Arborystyka / Dendrologia',
@@ -1990,6 +2190,13 @@
                             },
                             {
                                 group: 'Pszczelarstwo',
+                                label: 'Spinus / Uniwersytet Śląski w Katowicach: Analiza pyłkowa miodu (Radzionków, 15.11.2025)',
+                                fileUrl: 'analiz-pylk-2025.jpg',
+                                fileType: 'image',
+                                summary: 'Certyfikat ukończenia kursu jednodniowego Spinus / Uniwersytet Śląski w Katowicach (Radzionków, 15.11.2025, prowadzący: dr Agata Nicewicz i dr Łukasz Nicewicz): „Analiza pyłkowa miodu”.'
+                            },
+                            {
+                                group: 'Pszczelarstwo',
                                 label: 'Pasieka „Pszczeli Raj”: Dyplom ukończenia Intensywnego Kursu Pszczelarskiego (16–19.07.2020)',
                                 fileUrl: 'Pszczeli-Raj-dyplom-2020.jpg',
                                 fileType: 'image',
@@ -1999,10 +2206,10 @@
                     },
                     {
                         title: 'Szkolenia z tłumaczeń ustnych i językoznawstwa',
-                        issuer: 'PSTK • Universiteit Leiden • CDDiT UG • PT TEPIS • TexteM • Accademia Vivarium Novum • HarvardX • UŚ',
+                        issuer: 'PSTK • Universiteit Leiden • CDDiT UG • PTWK • PT TEPIS • TexteM • Accademia Vivarium Novum • HarvardX • UŚ',
                         year: 'Tłumaczenia ustne i językoznawstwo',
                         badgeText: 'Przekład ustny i językoznawstwo',
-                        subgroups: ['Wszystkie', 'Tłumaczenia ustne', 'Językoznawstwo i redakcja', 'Dydaktyka i tutoring', 'AI i narzędzia cyfrowe', 'Różnorodność i komunikacja'],
+                        subgroups: ['Wszystkie', 'Tłumaczenia ustne', 'Językoznawstwo i redakcja', 'Dydaktyka i tutoring'],
                         documents: [
                             {
                                 group: 'Tłumaczenia ustne',
@@ -2012,7 +2219,7 @@
                                 summary: 'Zaświadczenie Polskiego Stowarzyszenia Tłumaczy Konferencyjnych (PSTK, Kraków, 10–11.01.2026, trener: Andrew Gillies): udział w warsztatach mistrzowskich „English Retour Enhancement Workshop” (self-assessment, interpreting strategies, language generation, numbers in English, intonation strategies).'
                             },
                             {
-                                group: 'AI i narzędzia cyfrowe',
+                                group: 'Dydaktyka i tutoring',
                                 label: 'CDDiT UG / Uczelnie Fahrenheita: Do wyboru, do koloru (fiszki, gry dydaktyczne, mikro-kursy, escape-roomy) – aplikacje do przygotowywania materiałów dydaktycznych (6 godz., 13.03.2025)',
                                 fileUrl: 'cddit-fiszki-2025.jpg',
                                 fileType: 'image',
@@ -2026,21 +2233,21 @@
                                 summary: 'Zaświadczenie Centrum Doskonalenia Dydaktycznego i Tutoringu Uniwersytetu Gdańskiego / Uczelnie Fahrenheita (Nr 11/KSTZ/12.03.2025, 6 godz. warsztatów stacjonarnych, prowadząca: dr Anna Kot).'
                             },
                             {
-                                group: 'AI i narzędzia cyfrowe',
+                                group: 'Dydaktyka i tutoring',
                                 label: 'CDDiT UG / Uczelnie Fahrenheita: Wykorzystanie sztucznej inteligencji w pracy nauczyciela i studenta (12 godz., 10–11.03.2025)',
                                 fileUrl: 'cddit-AI-stud-2025.jpg',
                                 fileType: 'image',
                                 summary: 'Zaświadczenie Centrum Doskonalenia Dydaktycznego i Tutoringu Uniwersytetu Gdańskiego / Uczelnie Fahrenheita (Nr 16/WSI/11.03.2025, 12 godz. warsztatów stacjonarnych, prowadząca: dr Anna Kot).'
                             },
                             {
-                                group: 'Różnorodność i komunikacja',
+                                group: 'Dydaktyka i tutoring',
                                 label: 'CDDiT UG / Uczelnie Fahrenheita: Zarządzanie różnorodnością w zespole (10 godz., 16 i 23.01.2025)',
                                 fileUrl: 'cddit-zarz-rozn-2025.jpg',
                                 fileType: 'image',
                                 summary: 'Zaświadczenie Centrum Doskonalenia Dydaktycznego i Tutoringu Uniwersytetu Gdańskiego / Uczelnie Fahrenheita (Nr 5/ZRwZ/23.01.2025, 10 godz. warsztatów stacjonarnych oraz on-line, prowadzące: dr Magdalena Gajewska i dr Magdalena Żadkowska).'
                             },
                             {
-                                group: 'Różnorodność i komunikacja',
+                                group: 'Dydaktyka i tutoring',
                                 label: 'Wydział Filologiczny UG / Uczelnie Fahrenheita: Po co i jak zarządzać różnorodnością w środowisku akademickim? Zachowania równościowe w praktyce akademickiej (2 godz., 16.01.2025)',
                                 fileUrl: 'UG-rowno-2025.jpg',
                                 fileType: 'image',
@@ -2054,14 +2261,14 @@
                                 summary: 'Zaświadczenie Centrum Doskonalenia Dydaktycznego i Tutoringu Uniwersytetu Gdańskiego / Uczelnie Fahrenheita (Nr 2/MZuS/15.01.2025, 6 godz. warsztatów stacjonarnych, prowadzący: dr Grzegorz Grzegorczyk, prof. UG).'
                             },
                             {
-                                group: 'Różnorodność i komunikacja',
+                                group: 'Dydaktyka i tutoring',
                                 label: 'CDDiT UG / Uczelnie Fahrenheita: Empatia i profesjonalizm w pracy ze studiującymi (3 godz., 04.12.2024)',
                                 fileUrl: 'cddit-empatia-2024.jpg',
                                 fileType: 'image',
                                 summary: 'Zaświadczenie Centrum Doskonalenia Dydaktycznego i Tutoringu Uniwersytetu Gdańskiego / Uczelnie Fahrenheita (Nr 12/EiP/04.12.2024, 3 godz. warsztatów stacjonarnych, prowadzący: dr Jarosław Jendza).'
                             },
                             {
-                                group: 'AI i narzędzia cyfrowe',
+                                group: 'Dydaktyka i tutoring',
                                 label: 'CDDiT UG / Uczelnie Fahrenheita: Excel w pracy dydaktycznej (3 godz., 19.11.2024)',
                                 fileUrl: 'cddit-Excel-2024.jpg',
                                 fileType: 'image',
@@ -2069,10 +2276,24 @@
                             },
                             {
                                 group: 'Językoznawstwo i redakcja',
-                                label: 'Universiteit Leiden: Leiden Summer School in Languages and Linguistics – 8 ECTS (10–21.07.2023)',
-                                fileUrl: 'Leiden-linguistics-2023.jpg',
+                                label: 'Universiteit Leiden: Leiden Summer School in Languages and Linguistics – 8 ECTS (21.07–01.08.2025)',
+                                fileUrl: 'Leiden-SSLL-2025.jpg',
                                 fileType: 'image',
-                                summary: 'Certyfikat Wydziału Humanistycznego Uniwersytetu w Lejdzie (Universiteit Leiden, 10–21.07.2023, Prof. dr. A. M. Lubotsky): ukończenie kursów językoznawczych (po 2 ECTS każdy): „Reconstructing Proto-Germanic” (Guus Kroonen), „Contact linguistics” (Yaron Matras), „Old English” (Thijs Porck, Amos van Baalen), „Historical linguistics” (Jesse Wichers Schreur).'
+                                summary: 'Certyfikat Wydziału Humanistycznego Uniwersytetu w Lejdzie (Universiteit Leiden, 21.07–01.08.2025, Prof. dr. A. M. Lubotsky): ukończenie czterech kursów językoznawczych (po 2 ECTS każdy): „Tocharian B” (Michaël Peyrot), „Old Church Slavonic” (Tijmen Pronk), „Reconstructing Proto-Anatolian” (Alwin Kloekhorst) oraz „Introduction to phonetics and phonology” (Ahmed Sosal).'
+                            },
+                            {
+                                group: 'Językoznawstwo i redakcja',
+                                label: 'Universiteit Leiden: Leiden Summer School in Languages and Linguistics – 8 ECTS (15–26.07.2024)',
+                                fileUrl: 'Leiden-SSLL-2024.jpg',
+                                fileType: 'image',
+                                summary: 'Certyfikat Wydziału Humanistycznego Uniwersytetu w Lejdzie (Universiteit Leiden, 15–26.07.2024, Prof. dr. A. M. Lubotsky): ukończenie czterech kursów językoznawczych (po 2 ECTS każdy): „The Sabellic languages” (Michael Weiss), „Old Frisian” (Rolf Bremmer), „Historical grammar of Sanskrit” (Alexander Lubotsky) oraz „Historical grammar of Hittite” (Alwin Kloekhorst).'
+                            },
+                            {
+                                group: 'Językoznawstwo i redakcja',
+                                label: 'Universiteit Leiden: Leiden Summer School in Languages and Linguistics – 8 ECTS (10–21.07.2023)',
+                                fileUrl: 'Leiden-SSLL-2023.jpg',
+                                fileType: 'image',
+                                summary: 'Certyfikat Wydziału Humanistycznego Uniwersytetu w Lejdzie (Universiteit Leiden, 10–21.07.2023, Prof. dr. A. M. Lubotsky): ukończenie czterech kursów językoznawczych (po 2 ECTS każdy): „Reconstructing Proto-Germanic” (Guus Kroonen), „Contact linguistics” (Yaron Matras), „Old English” (Thijs Porck, Amos van Baalen), „Historical linguistics” (Jesse Wichers Schreur).'
                             },
                             {
                                 group: 'Językoznawstwo i redakcja',
@@ -2080,6 +2301,20 @@
                                 fileUrl: 'DH101-digit-humanit-2022.jpg',
                                 fileType: 'image',
                                 summary: 'Verified Certificate (HarvardX / Harvard University, ID: c3fe12afc9af45439980adc8880d9db8, 23.08.2022): „DH101: Introduction to Digital Humanities” (Prof. Peter K. Bol, Charles H. Carswell Professor of East Asian Languages and Civilizations, Harvard University).'
+                            },
+                            {
+                                group: 'Językoznawstwo i redakcja',
+                                label: 'Studium Polskiego Towarzystwa Wydawców Książek (PTWK): Kurs kultury języka polskiego dla zaawansowanych (14 godz., 07–08.05.2022)',
+                                fileUrl: 'PTWK-kult-pol-zaaw-2022.jpg',
+                                fileType: 'image',
+                                summary: 'Zaświadczenie ukończenia kursu w Studium Polskiego Towarzystwa Wydawców Książek w Warszawie (Nr 100/2022, 07–08.05.2022, 14 godz.): „Kurs kultury języka polskiego dla zaawansowanych”.'
+                            },
+                            {
+                                group: 'Językoznawstwo i redakcja',
+                                label: 'Studium Polskiego Towarzystwa Wydawców Książek (PTWK): Kurs kultury języka polskiego (16 godz., 19–20.03.2022)',
+                                fileUrl: 'PTWK-kult-pol-2022.jpg',
+                                fileType: 'image',
+                                summary: 'Zaświadczenie ukończenia kursu w Studium Polskiego Towarzystwa Wydawców Książek w Warszawie (Nr 33/2022, 19–20.03.2022, 16 godz.): „Kurs kultury języka polskiego”.'
                             },
                             {
                                 group: 'Tłumaczenia ustne',
@@ -2589,7 +2824,7 @@
                     },
                     {
                         title: 'Specialist Training: Arboriculture & Apiculture',
-                        issuer: 'Arboricultural Association • Instytut Drzewa • Pszczeli Raj',
+                        issuer: 'Arboricultural Association • Instytut Drzewa • DendroArbo • Spinus / UŚ • Pszczeli Raj',
                         year: 'Specialist Training',
                         badgeText: 'Arboriculture & Apiculture',
                         subgroups: ['All', 'Arboriculture & Dendrology', 'Apiculture'],
@@ -2621,6 +2856,13 @@
                                 fileUrl: 'AA-Major-Oak-2026.pdf',
                                 fileType: 'pdf',
                                 summary: 'Arboricultural Association Certificate (1.5 AA CPD Hours, 04/11/2026): “The Major Oak – Legends never die”.'
+                            },
+                            {
+                                group: 'Arboriculture & Dendrology',
+                                label: 'DendroArbo / Warszawski Dendrolog: Understanding Trees – Botanical & Cultivar Nomenclature (8 hrs, Gdańsk, 31 Mar 2026)',
+                                fileUrl: 'dendroarbo-2026.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate of participation in a training course by DendroArbo – Mateusz Korbik / Warszawski Dendrolog (No. N/4/03/2026, Gdańsk, 31/03/2026, 8 hrs): “Understanding Trees – Botanical and Cultivar Nomenclature” (ICN Madrid Code & ICNCP).'
                             },
                             {
                                 group: 'Arboriculture & Dendrology',
@@ -2656,6 +2898,13 @@
                                 fileUrl: 'inic-arboryst-Inst-Drzewa-2023.jpg',
                                 fileType: 'image',
                                 summary: 'Certificate issued by Instytut Drzewa (Wrocław, 28/02/2023, Instytut Drzewa ONLINE series): “Not Only War: Initiatives for Arboriculture in Ukraine”.'
+                            },
+                            {
+                                group: 'Arboriculture & Dendrology',
+                                label: 'Tree Institute (Instytut Drzewa): Green Side Up – How to Plant Trees Properly (17 Jan 2023)',
+                                fileUrl: 'zielonym-instytut-drzewa-2023.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate issued by Instytut Drzewa (Wrocław, 31/01/2023, Instytut Drzewa ONLINE series, lecture held 17/01/2023): “Green Side Up – How to Plant Trees Properly”.'
                             },
                             {
                                 group: 'Arboriculture & Dendrology',
@@ -2757,6 +3006,13 @@
                             },
                             {
                                 group: 'Apiculture',
+                                label: 'Spinus / University of Silesia in Katowice: Pollen Analysis of Honey (Radzionków, 15 Nov 2025)',
+                                fileUrl: 'analiz-pylk-2025.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate of completion of a one-day course organised by Spinus / University of Silesia in Katowice (Radzionków, 15/11/2025, trainers: Dr Agata Nicewicz & Dr Łukasz Nicewicz): “Pollen Analysis of Honey”.'
+                            },
+                            {
+                                group: 'Apiculture',
                                 label: '“Pszczeli Raj” Research Apiary: Diploma in Intensive Beekeeping Course (16–19 Jul 2020)',
                                 fileUrl: 'Pszczeli-Raj-dyplom-2020.jpg',
                                 fileType: 'image',
@@ -2766,10 +3022,10 @@
                     },
                     {
                         title: 'Interpreting & Linguistics Training',
-                        issuer: 'PSTK • Universiteit Leiden • CDDiT UG • PT TEPIS • TexteM • Accademia Vivarium Novum • HarvardX • UŚ',
+                        issuer: 'PSTK • Universiteit Leiden • CDDiT UG • PTWK • PT TEPIS • TexteM • Accademia Vivarium Novum • HarvardX • UŚ',
                         year: 'Interpreting & Linguistics',
                         badgeText: 'Interpreting & Linguistics',
-                        subgroups: ['All', 'Interpreting', 'Linguistics & Editing', 'Academic Teaching & Tutoring', 'AI & Digital Tools', 'Diversity & Communication'],
+                        subgroups: ['All', 'Interpreting', 'Linguistics & Editing', 'Academic Teaching & Tutoring'],
                         documents: [
                             {
                                 group: 'Interpreting',
@@ -2779,7 +3035,7 @@
                                 summary: 'Certificate issued by the Polish Association of Conference Interpreters (PSTK, Kraków, 10–11 Jan 2026, trainer: Andrew Gillies): masterclass “English Retour Enhancement Workshop” (self-assessment, interpreting strategies, language generation, numbers in English, intonation strategies).'
                             },
                             {
-                                group: 'AI & Digital Tools',
+                                group: 'Academic Teaching & Tutoring',
                                 label: 'CDDiT UG / Fahrenheit Universities: Flashcards, Educational Games, Micro-Courses & Escape Rooms – Digital Teaching Tools (6 hrs, 13 Mar 2025)',
                                 fileUrl: 'cddit-fiszki-2025.jpg',
                                 fileType: 'image',
@@ -2787,48 +3043,48 @@
                             },
                             {
                                 group: 'Academic Teaching & Tutoring',
-                                label: 'CDDiT UG / Fahrenheit Universities: Controversial, Disputed & Difficult Topics – Teaching Methods in Class (6 hrs, 12 Mar 2025)',
+                                label: 'CDDiT UG / Fahrenheit Universities: Controversial, Disputed & Difficult Topics – Teaching Methods (6 hrs, 12 Mar 2025)',
                                 fileUrl: 'cddit-sporne-2025.jpg',
                                 fileType: 'image',
                                 summary: 'Certificate issued by the Centre for Teaching Excellence and Tutoring, University of Gdańsk / Fahrenheit Universities (No. 11/KSTZ/12.03.2025, 6 hrs in-person workshop, trainer: Dr Anna Kot).'
                             },
                             {
-                                group: 'AI & Digital Tools',
+                                group: 'Academic Teaching & Tutoring',
                                 label: 'CDDiT UG / Fahrenheit Universities: Using Artificial Intelligence in Teaching and Learning (12 hrs, 10–11 Mar 2025)',
                                 fileUrl: 'cddit-AI-stud-2025.jpg',
                                 fileType: 'image',
                                 summary: 'Certificate issued by the Centre for Teaching Excellence and Tutoring, University of Gdańsk / Fahrenheit Universities (No. 16/WSI/11.03.2025, 12 hrs in-person workshop, trainer: Dr Anna Kot).'
                             },
                             {
-                                group: 'Diversity & Communication',
-                                label: 'CDDiT UG / Fahrenheit Universities: Diversity Management in a Team (10 hrs, 16 & 23 Jan 2025)',
+                                group: 'Academic Teaching & Tutoring',
+                                label: 'CDDiT UG / Fahrenheit Universities: Managing Diversity in Teams (10 hrs, 16 & 23 Jan 2025)',
                                 fileUrl: 'cddit-zarz-rozn-2025.jpg',
                                 fileType: 'image',
-                                summary: 'Certificate issued by the Centre for Teaching Excellence and Tutoring, University of Gdańsk / Fahrenheit Universities (No. 5/ZRwZ/23.01.2025, 10 hrs in-person & online workshop, trainers: Dr Magdalena Gajewska & Dr Magdalena Żadkowska).'
-                            },
-                            {
-                                group: 'Diversity & Communication',
-                                label: 'Faculty of Languages UG / Fahrenheit Universities: Why and How to Manage Diversity in Academia? Equality Practices in Academic Life (2 hrs, 16 Jan 2025)',
-                                fileUrl: 'UG-rowno-2025.jpg',
-                                fileType: 'image',
-                                summary: 'Certificate issued by the Faculty of Languages, University of Gdańsk / Fahrenheit Universities (No. 1/ZasMR/16.01.2025, 2 hrs interactive in-person workshop, trainer: Assoc. Prof. Natasza Kosakowska-Berezecka, PhD, DSc).'
+                                summary: 'Certificate issued by the Centre for Teaching Excellence and Tutoring, University of Gdańsk / Fahrenheit Universities (No. 5/ZRwZ/23.01.2025, 10 hrs in-person and online workshops, trainers: Dr Magdalena Gajewska & Dr Magdalena Żadkowska).'
                             },
                             {
                                 group: 'Academic Teaching & Tutoring',
-                                label: 'CDDiT UG / Fahrenheit Universities: Monitoring Student Change in Tutoring (6 hrs, 15 Jan 2025)',
-                                fileUrl: 'cddit-monit-stud-2025.jpg',
+                                label: 'Faculty of Philology, University of Gdańsk / Fahrenheit Universities: Managing Diversity & Inclusive Practices in Academia (2 hrs, 16 Jan 2025)',
+                                fileUrl: 'UG-rowno-2025.jpg',
                                 fileType: 'image',
-                                summary: 'Certificate issued by the Centre for Teaching Excellence and Tutoring, University of Gdańsk / Fahrenheit Universities (No. 2/MZuS/15.01.2025, 6 hrs in-person workshop, trainer: Assoc. Prof. Grzegorz Grzegorczyk, PhD).'
+                                summary: 'Certificate issued by the Faculty of Philology, University of Gdańsk / Fahrenheit Universities (No. 1/ZasMR/16.01.2025, 2 hrs interactive workshop, trainer: Dr hab. Natasza Kosakowska-Berezecka, Prof. UG).'
                             },
                             {
-                                group: 'Diversity & Communication',
+                                group: 'Academic Teaching & Tutoring',
+                                label: 'CDDiT UG / Fahrenheit Universities: Monitoring Student Progress in Academic Tutoring (6 hrs, 15 Jan 2025)',
+                                fileUrl: 'cddit-monit-stud-2025.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate issued by the Centre for Teaching Excellence and Tutoring, University of Gdańsk / Fahrenheit Universities (No. 2/MZuS/15.01.2025, 6 hrs in-person workshop, trainer: Dr Grzegorz Grzegorczyk, Prof. UG).'
+                            },
+                            {
+                                group: 'Academic Teaching & Tutoring',
                                 label: 'CDDiT UG / Fahrenheit Universities: Empathy and Professionalism in Working with Students (3 hrs, 4 Dec 2024)',
                                 fileUrl: 'cddit-empatia-2024.jpg',
                                 fileType: 'image',
                                 summary: 'Certificate issued by the Centre for Teaching Excellence and Tutoring, University of Gdańsk / Fahrenheit Universities (No. 12/EiP/04.12.2024, 3 hrs in-person workshop, trainer: Dr Jarosław Jendza).'
                             },
                             {
-                                group: 'AI & Digital Tools',
+                                group: 'Academic Teaching & Tutoring',
                                 label: 'CDDiT UG / Fahrenheit Universities: Excel in Academic Teaching (3 hrs, 19 Nov 2024)',
                                 fileUrl: 'cddit-Excel-2024.jpg',
                                 fileType: 'image',
@@ -2836,8 +3092,22 @@
                             },
                             {
                                 group: 'Linguistics & Editing',
+                                label: 'Universiteit Leiden: Leiden Summer School in Languages and Linguistics – 8 ECTS (21 Jul – 1 Aug 2025)',
+                                fileUrl: 'Leiden-SSLL-2025.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate issued by the Faculty of Humanities, Leiden University (Universiteit Leiden, 21 Jul – 1 Aug 2025, Prof. dr. A. M. Lubotsky): completion of four linguistics courses (2 ECTS each): “Tocharian B” (Michaël Peyrot), “Old Church Slavonic” (Tijmen Pronk), “Reconstructing Proto-Anatolian” (Alwin Kloekhorst), and “Introduction to phonetics and phonology” (Ahmed Sosal).'
+                            },
+                            {
+                                group: 'Linguistics & Editing',
+                                label: 'Universiteit Leiden: Leiden Summer School in Languages and Linguistics – 8 ECTS (15–26 Jul 2024)',
+                                fileUrl: 'Leiden-SSLL-2024.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate issued by the Faculty of Humanities, Leiden University (Universiteit Leiden, 15–26 Jul 2024, Prof. dr. A. M. Lubotsky): completion of four linguistics courses (2 ECTS each): “The Sabellic languages” (Michael Weiss), “Old Frisian” (Rolf Bremmer), “Historical grammar of Sanskrit” (Alexander Lubotsky), and “Historical grammar of Hittite” (Alwin Kloekhorst).'
+                            },
+                            {
+                                group: 'Linguistics & Editing',
                                 label: 'Universiteit Leiden: Leiden Summer School in Languages and Linguistics – 8 ECTS (10–21 Jul 2023)',
-                                fileUrl: 'Leiden-linguistics-2023.jpg',
+                                fileUrl: 'Leiden-SSLL-2023.jpg',
                                 fileType: 'image',
                                 summary: 'Certificate issued by the Faculty of Humanities, Leiden University (Universiteit Leiden, 10–21 Jul 2023, Prof. dr. A. M. Lubotsky): completion of four linguistics courses (2 ECTS each): “Reconstructing Proto-Germanic” (Guus Kroonen), “Contact linguistics” (Yaron Matras), “Old English” (Thijs Porck, Amos van Baalen), and “Historical linguistics” (Jesse Wichers Schreur).'
                             },
@@ -2847,6 +3117,20 @@
                                 fileUrl: 'DH101-digit-humanit-2022.jpg',
                                 fileType: 'image',
                                 summary: 'Verified Certificate (HarvardX / Harvard University, ID: c3fe12afc9af45439980adc8880d9db8, 23/08/2022): “DH101: Introduction to Digital Humanities” (Prof. Peter K. Bol, Charles H. Carswell Professor of East Asian Languages and Civilizations, Harvard University).'
+                            },
+                            {
+                                group: 'Linguistics & Editing',
+                                label: 'Polish Society of Book Publishers (PTWK): Advanced Polish Language Usage & Editorial Culture Course (14 hrs, 7–8 May 2022)',
+                                fileUrl: 'PTWK-kult-pol-zaaw-2022.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate of completion issued by the Polish Society of Book Publishers in Warsaw (PTWK, No. 100/2022, 07–08/05/2022, 14 hrs): “Advanced Polish Language Usage & Editorial Culture Course”.'
+                            },
+                            {
+                                group: 'Linguistics & Editing',
+                                label: 'Polish Society of Book Publishers (PTWK): Polish Language Usage & Editorial Culture Course (16 hrs, 19–20 Mar 2022)',
+                                fileUrl: 'PTWK-kult-pol-2022.jpg',
+                                fileType: 'image',
+                                summary: 'Certificate of completion issued by the Polish Society of Book Publishers in Warsaw (PTWK, No. 33/2022, 19–20/03/2022, 16 hrs): “Polish Language Usage & Editorial Culture Course”.'
                             },
                             {
                                 group: 'Interpreting',
@@ -2860,7 +3144,7 @@
                                 label: 'TexteM: Online Interpreting Course (9 weeks, 21 Jun 2021)',
                                 fileUrl: 'kurs-tlum-ust-Textem-2021.jpg',
                                 fileType: 'image',
-                                summary: 'Certificate of completion of a 9-week specialist course by TexteM (8 Mar – 23 May 2021, tutor: Katarzyna Bondaruk-Augustyńczyk): “Online Interpreting Course” (legal interpreting, memory techniques, note-taking systems, consecutive and sight translation).'
+                                summary: 'Certificate of completion of a 9-week specialist course by TexteM (8 Mar – 23 May 2021, tutor: Katarzyna Bondaruk-Augustyńczyk): “Online Interpreting Course” (legal interpreting, memory techniques, note-taking systems, consecutive and sight interpreting).'
                             },
                             {
                                 group: 'Linguistics & Editing',
@@ -2868,7 +3152,7 @@
                                 fileUrl: 'acca-viva-novum-2022-1.jpg',
                                 fileUrls: ['acca-viva-novum-2022-1.jpg', 'acca-viva-novum-2022-2.jpg', 'acca-viva-novum-2022-3.jpg'],
                                 fileType: 'image',
-                                summary: 'Certificate issued by Accademia Vivarium Novum in Frascati/Rome (18/05/2022, Prof. Luigi Miraglia, under the patronage of Liceo “M. T. Cicerone”): completion of the Latin language course “Lingua latina I” based on Hans H. Ørberg’s “Familia Romana” (75 contact hours + 50 self-study hours = 125 hrs, 5 ECTS).'
+                                summary: 'Certificate issued by Accademia Vivarium Novum in Frascati/Rome (18/05/2022, Prof. Luigi Miraglia, under the patronage of Liceo “M. T. Cicerone”): completion of the Latin language course “Lingua latina I” based on Hans H. Ørberg’s “Familia Romana” (75 contact hrs + 50 self-study hrs = 125 hrs, 5 ECTS).'
                             },
                             {
                                 group: 'Linguistics & Editing',
@@ -2879,14 +3163,14 @@
                             },
                             {
                                 group: 'Linguistics & Editing',
-                                label: 'PT TEPIS: Practical Issues in Transliterating Ukrainian Cyrillic into the Latin Alphabet (23 Mar 2022)',
+                                label: 'PT TEPIS: Practical Problems of Transliterating Ukrainian Cyrillic into the Latin Alphabet (23 Mar 2022)',
                                 fileUrl: 'transl-cyryl-ukr-tepis-2022.jpg',
                                 fileType: 'image',
                                 summary: 'Certificate of participation in a webinar organised by PT TEPIS (23/03/2022): “Praktyczne problemy transliteracji cyrylicy ukraińskiej na znaki alfabetu łacińskiego”.'
                             },
                             {
                                 group: 'Linguistics & Editing',
-                                label: 'PT TEPIS: Practical Issues in Transliterating Russian Cyrillic into the Latin Alphabet (22 Mar 2022)',
+                                label: 'PT TEPIS: Practical Problems of Transliterating Russian Cyrillic into the Latin Alphabet (22 Mar 2022)',
                                 fileUrl: 'transl-cyryl-ros-tepis-2022.jpg',
                                 fileType: 'image',
                                 summary: 'Certificate of participation in a webinar organised by PT TEPIS (22/03/2022): “Praktyczne problemy transliteracji cyrylicy rosyjskiej na znaki alfabetu łacińskiego”.'
@@ -2900,7 +3184,7 @@
                             },
                             {
                                 group: 'Linguistics & Editing',
-                                label: 'University of Silesia / Navoica: Polish Punctuation – How to Use Commas Effectively (27 Jul 2021)',
+                                label: 'University of Silesia / Navoica: Polish Punctuation – How to Use Commas So Sentences Make Sense (27 Jul 2021)',
                                 fileUrl: 'przecinki-US-navoica-2021.jpg',
                                 fileType: 'image',
                                 summary: 'Honour Code Certificate from the University of Silesia in Katowice (Navoica platform, 27/07/2021): “How to Use Commas So Sentences Make Sense: A Friendly Guide to Polish Punctuation”.'
@@ -3456,7 +3740,7 @@
                         : 'lang-switch-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-ivory/85 hover:text-gold-light';
                 });
 
-                const dict = i18nData[currentLang];
+                const dict = i18nData[currentLang] || i18nData.pl;
                 document.querySelectorAll('[data-i18n]').forEach(el => {
                     const key = el.dataset.i18n;
                     if (dict[key] !== undefined) {
@@ -3465,43 +3749,88 @@
                 });
 
                 const nameInput = document.getElementById('form-input-name');
+                const emailInput = document.getElementById('form-input-email');
                 const msgInput = document.getElementById('form-input-msg');
-                if (nameInput) {
-                    nameInput.placeholder = currentLang === 'en' ? 'e.g. John Smith' : 'np. Jan Kowalski';
-                }
-                if (msgInput) {
-                    msgInput.placeholder = currentLang === 'en'
-                        ? 'e.g. Birth certificate and university degree diploma, collection in Rumia or courier dispatch...'
-                        : 'Np. Akt urodzenia oraz dyplom ukończenia studiów, odbiór w Rumi lub wysyłka...';
+                if (currentLang === 'en') {
+                    if (nameInput) nameInput.placeholder = 'e.g. John Smith / Acme Ltd';
+                    if (emailInput) emailInput.placeholder = 'john@company.com';
+                    if (msgInput) msgInput.placeholder = 'E.g. Birth certificate and university diploma, collection in Rumia or courier dispatch...';
+                    if (searchInput) searchInput.placeholder = 'Search certificates in this category...';
+                } else {
+                    if (nameInput) nameInput.placeholder = 'np. Jan Kowalski';
+                    if (emailInput) emailInput.placeholder = 'jan@firma.pl';
+                    if (msgInput) msgInput.placeholder = 'Np. Akt urodzenia oraz dyplom ukończenia studiów, odbiór w Rumi lub wysyłka...';
+                    if (searchInput) searchInput.placeholder = 'Szukaj certyfikatu w tej kategorii...';
                 }
 
                 renderCertificates();
                 renderOralGallery();
+                updateFileStatusDisplay();
                 bindPrivacyModalTriggers();
             }
 
             document.querySelectorAll('.lang-switch-btn').forEach(btn => {
-                btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
+                btn.addEventListener('click', () => {
+                    setLanguage(btn.dataset.langBtn);
+                });
             });
 
             // 5. Akordeon FAQ
             document.querySelectorAll('.faq-toggle').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const item = btn.closest('.faq-item');
-                    const wasOpen = item.classList.contains('open');
-                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-                    if (!wasOpen) item.classList.add('open');
+                    if (item) {
+                        item.classList.toggle('open');
+                    }
                 });
             });
 
-            // 6. Formularz wyceny
+            // 6. Formularz wyceny i obsługa aparatu / plików
             const quoteForm = document.getElementById('quote-form');
             const quoteFeedback = document.getElementById('quote-feedback');
+            const fileInput = document.getElementById('form-input-file');
+            const cameraInput = document.getElementById('form-input-camera');
+            const fileStatus = document.getElementById('form-file-status');
+            let selectedAttachments = [];
+
+            function updateFileStatusDisplay() {
+                if (!fileStatus) return;
+                if (selectedAttachments.length === 0) {
+                    fileStatus.classList.add('hidden');
+                    fileStatus.textContent = '';
+                    return;
+                }
+                const names = selectedAttachments.map(f => f.name).join(', ');
+                const prefix = currentLang === 'en' ? 'Attached:' : 'Załączono:';
+                fileStatus.textContent = `${prefix} ${names}`;
+                fileStatus.classList.remove('hidden');
+            }
+
+            if (fileInput) {
+                fileInput.addEventListener('change', () => {
+                    if (fileInput.files && fileInput.files.length > 0) {
+                        selectedAttachments = [...selectedAttachments, ...Array.from(fileInput.files)];
+                        updateFileStatusDisplay();
+                    }
+                });
+            }
+
+            if (cameraInput) {
+                cameraInput.addEventListener('change', () => {
+                    if (cameraInput.files && cameraInput.files.length > 0) {
+                        selectedAttachments = [...selectedAttachments, ...Array.from(cameraInput.files)];
+                        updateFileStatusDisplay();
+                    }
+                });
+            }
+
             if (quoteForm) {
                 quoteForm.addEventListener('submit', (e) => {
                     e.preventDefault();
                     quoteFeedback.classList.remove('hidden');
                     quoteForm.reset();
+                    selectedAttachments = [];
+                    updateFileStatusDisplay();
                 });
             }
 
