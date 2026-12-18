@@ -1000,4 +1000,402 @@
             </div>
             <!-- Wyszukiwarka zakładek (widoczna automatycznie przy dużej liczbie dokumentów) -->
             <div id="view-cert-search-wrap" class="hidden shrink-0 pt-3">
-                <input id="view-cert-search" type="text" placeholder="Szukaj certyfikatu w tej kategorii..." class="w-full px
+                <input id="view-cert-search" type="text" placeholder="Szukaj certyfikatu w tej kategorii..." class="w-full px-3.5 py-2 rounded-xl border border-oxford/20 bg-white text-xs sm:text-sm text-oxford focus:outline-none focus:border-gold">
+            </div>
+            <!-- Podzakładki (minikategorie) -->
+            <div id="view-cert-subtabs" class="hidden shrink-0 flex flex-wrap gap-1.5 pt-3"></div>
+            <!-- Lista rozwijana zakładek + nawigacja Poprzedni / Następny -->
+            <div id="view-cert-tabs-wrap" class="hidden shrink-0 pt-3 space-y-2.5">
+                <select id="view-cert-select" class="w-full px-3.5 py-2 rounded-xl border border-gold/60 bg-white text-xs sm:text-sm font-semibold text-oxford focus:outline-none focus:border-gold"></select>
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" id="view-cert-prev" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-ivory-warm text-oxford text-xs font-bold border border-oxford/20 transition-all">← Poprzedni</button>
+                    <span id="view-cert-counter" class="text-xs font-bold text-ink-muted">1 / 1</span>
+                    <button type="button" id="view-cert-next" class="px-3.5 py-1.5 rounded-xl bg-oxford hover:bg-oxford-light text-ivory text-xs font-bold transition-all">Następny →</button>
+                </div>
+            </div>
+            <!-- Podgląd obrazu lub PDF (zawsze poniżej przycisków) -->
+            <div id="view-cert-body" class="mt-4 w-full flex flex-col items-center justify-start gap-3"></div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            let currentLang = 'pl';
+            let activeDocs = [];
+            let filteredDocs = [];
+            let activeDocIndex = 0;
+            let activeSubcat = 'all';
+
+            // Słownik tłumaczeń UI (PL / EN)
+            const i18nData = {
+                pl: {
+                    'nav.quickQuote': 'Szybka wycena',
+                    'nav.about': 'O mnie',
+                    'nav.offer': 'Oferta',
+                    'nav.reviews': 'Opinie',
+                    'nav.contact': 'Kontakt',
+                    'hero.badge': 'TŁUMACZ PRZYSIĘGŁY JĘZYKA ANGIELSKIEGO TP/118/20 • UNIVERSITY OF OXFORD',
+                    'hero.subtitle': 'Centrum Języków Obcych i Tłumaczeń KOTO',
+                    'hero.bio': 'Od 2007 roku w ramach Centrum Języków Obcych i Tłumaczeń KOTO łączę akademicką precyzję z wiedzą praktyka.<span class="block mt-2.5">Moje kwalifikacje wyrastają ze spotkania trzech światów: filologii i prawa (University of Oxford MSc, tłumacz przysięgły TP/118/20, studia podyplomowe z prawa dla tłumaczy przysięgłych i specjalistycznych), nauk medycznych i przyrodniczych (technik weterynarii, technik pszczelarz, inspektor drzew CID) oraz inżynierii i przemysłu (CIOL DipTrans Science &amp; Technology, FSNT-NOT). Dzięki temu równie swobodnie poruszam się w dokumentacji klinicznej i podczas tłumaczenia audytów w zakładach produkcyjnych, jak i w kabinie tłumacza symultanicznego na międzynarodowych konferencjach morskich, energetycznych i naukowych.</span>',
+                    'hero.ctaPrimary': 'Zapytaj o wycenę',
+                    'hero.ctaSecondary': 'Poznaj kwalifikacje',
+                    'hero.portraitCaption': 'Tłumacz Przysięgły i Ustny Języka Angielskiego',
+                    'about.kicker': 'Wykształcenie, uprawnienia i dyplomy',
+                    'about.title': 'O mnie – Kwalifikacje i Doświadczenie',
+                    'about.lead': 'Łączę uprawnienia tłumacza przysięgłego i doświadczenie tłumacza konferencyjnego ze stopniem naukowym Uniwersytetu Oksfordzkiego oraz kwalifikacjami technicznymi i naukowymi.',
+                    'cert.kicker': 'Doskonalenie zawodowe',
+                    'cert.title': 'Repozytorium Certyfikatów i Szkoleń',
+                    'cert.lead': 'Zbiór świadectw kwalifikacji branżowych oraz certyfikatów ze specjalistycznych szkoleń prawniczych, medycznych, technicznych, naukowych i językoznawczych.',
+                    'gallery.kicker': 'Wybrane wydarzenia i projekty',
+                    'gallery.title': 'Galeria realizacji z tłumaczeń ustnych'
+                },
+                en: {
+                    'nav.quickQuote': 'Quick Quote',
+                    'nav.about': 'About',
+                    'nav.offer': 'Services',
+                    'nav.reviews': 'Reviews',
+                    'nav.contact': 'Contact',
+                    'hero.badge': 'SWORN TRANSLATOR OF ENGLISH TP/118/20 • UNIVERSITY OF OXFORD',
+                    'hero.subtitle': 'KOTO Foreign Languages and Translation Centre',
+                    'hero.bio': 'Since 2007, through the KOTO Foreign Languages and Translation Centre, I have been uniting academic rigour with hands-on domain expertise.<span class="block mt-2.5">My practice brings together three distinct worlds: philology and law (University of Oxford MSc, Sworn Translator TP/118/20, postgraduate studies in law for sworn and specialist translators), medicine and life sciences (formal diplomas in veterinary medicine, apiculture, and certified tree inspection), and engineering and industry (CIOL DipTrans Science &amp; Technology, FSNT-NOT). This allows me to move seamlessly between clinical records, on-site interpreting during audits at production facilities, and the simultaneous interpreting booth at international maritime, energy, and academic conferences.</span>',
+                    'hero.ctaPrimary': 'Request a Quote',
+                    'hero.ctaSecondary': 'View Credentials',
+                    'hero.portraitCaption': 'Sworn Translator & Conference Interpreter',
+                    'about.kicker': 'Education, Credentials & Diplomas',
+                    'about.title': 'About – Qualifications & Experience',
+                    'about.lead': 'Combining sworn translator credentials and conference interpreting expertise with a University of Oxford master’s degree and scientific-technical qualifications.',
+                    'cert.kicker': 'Continuing Professional Development',
+                    'cert.title': 'Certificates & Training Repository',
+                    'cert.lead': 'A curated archive of specialist credentials in law, medicine, science, technology, arboriculture, apiculture, interpreting, and linguistics.',
+                    'gallery.kicker': 'Selected Events & Projects',
+                    'gallery.title': 'Conference & Specialist Interpreting Gallery'
+                }
+            };
+
+            // Dokumenty otwierane z przycisków w kafelkach kwalifikacji
+            const qualDocs = {
+                ugMgrPol: {
+                    title: 'Dyplom mgr filologii polskiej (Uniwersytet Gdański)',
+                    meta: 'Filologia polska, specjalność media i PR • wynik bardzo dobry • PRK VII • 14.07.2020',
+                    fileUrls: ['UG-mgr-fil-pol-2020.jpg']
+                },
+                ugMgrAng: {
+                    title: 'Dyplom mgr filologii angielskiej (Uniwersytet Gdański)',
+                    meta: 'Filologia angielska, specjalność translatoryczna • wynik bardzo dobry • PRK VII • 12.10.2022',
+                    fileUrls: ['UG-mgr-fil-ang-trans-2022.jpg']
+                },
+                umcs: {
+                    title: 'Świadectwo studiów podyplomowych UMCS',
+                    meta: 'Prawo dla tłumaczy przysięgłych i specjalistycznych • wynik dobry plus • 28.07.2021',
+                    fileUrls: ['UMCS-prawo-TPiS-2021-1.jpg', 'UMCS-prawo-TPiS-2021-2.jpg']
+                },
+                diptrans: {
+                    title: 'CIOL Qualifications Level 7 Diploma in Translation',
+                    meta: 'Technology & Science • Chartered Institute of Linguists (MCIL CL)',
+                    fileUrls: ['DipTrans-2022.jpg']
+                },
+                not: {
+                    title: 'Zaświadczenie Tłumacza Technicznego FSNT-NOT nr 11625',
+                    meta: 'Naczelna Organizacja Techniczna',
+                    fileUrls: ['NOT-11625.jpg']
+                },
+                techWet: {
+                    title: 'Dyplom zawodowy – Technik Weterynarii (324002)',
+                    meta: 'OKE w Gdańsku • wynik 88% • PRK IV • 15.10.2026',
+                    fileUrls: ['tech-wet-2026-1.jpg', 'tech-wet-supl-2026-1.jpg', 'tech-wet-supl-2026-2.jpg']
+                },
+                techPszcz: {
+                    title: 'Dyplom zawodowy – Technik Pszczelarz (314206)',
+                    meta: 'OKE w Gdańsku • wynik 92% • PRK IV • 25.09.2023',
+                    fileUrls: ['tech-pszcz-2023.jpg']
+                },
+                cid: {
+                    title: 'Certyfikat Inspektora Drzew nr CID/564/2021',
+                    meta: 'Certyfikowany Inspektor Drzew',
+                    fileUrls: ['CID-cert-2021.jpg']
+                },
+                tepisMember: {
+                    title: 'Zaświadczenie PT TEPIS – Członek Zwyczajny',
+                    meta: 'Polskie Towarzystwo Tłumaczy Przysięgłych i Specjalistycznych',
+                    fileUrls: ['czlo-zwy-tepis-2020.jpg', 'czlonek-zwy-TEPIS-2020.jpg']
+                }
+            };
+
+            // Repozytorium certyfikatów (4 kategorie)
+            const certificatesByLang = {
+                pl: [
+                    {
+                        id: 'law',
+                        title: 'Szkolenia z prawa i finansów',
+                        subtitle: 'Prawo USA • Etyka zawodu • Prawo upadłościowe',
+                        docs: [
+                            { title: 'USMx SCOTUS101x: The Supreme Court & American Politics', meta: 'University System of Maryland • 19.09.2021', subcat: 'Prawo USA', fileUrls: ['SCOTUS101x-sup-court-US-polit-2021.jpg'] },
+                            { title: 'HarvardX HLS4X: Bioethics', meta: 'Harvard University • 2021', subcat: 'Etyka zawodu', fileUrls: ['HLS4X-bioethics-law-med-repr-tech-gene-2021.jpg'] },
+                            { title: 'Upadłość spółek w PL, UK i US (TexteM)', meta: '2022', subcat: 'Prawo upadłościowe i spółek', fileUrls: ['upad-spolek-w-PL-UK-US-Textem-2022.pdf'] }
+                        ]
+                    },
+                    {
+                        id: 'med',
+                        title: 'Szkolenia medyczne',
+                        subtitle: 'DoaneX • HKUx • HarvardX • Diagnostyka obrazowa',
+                        docs: [
+                            { title: 'DoaneX BIOL-210x: Medical Terminology', meta: 'Doane University • 28.06.2022', subcat: 'Anatomia i terminologia', fileUrls: ['BIOL-210x-med-term-2022.jpg'] },
+                            { title: 'HKUx CMRx: Advanced Cardiac Imaging: CMR', meta: 'The University of Hong Kong • 06.02.2022', subcat: 'Radiologia i diagnostyka obrazowa', fileUrls: ['CMRx-adv-card-img-MR-2022.jpg'] },
+                            { title: 'HKUx CTx: Advanced Cardiac Imaging: CT', meta: 'The University of Hong Kong • 06.02.2022', subcat: 'Radiologia i diagnostyka obrazowa', fileUrls: ['CTx-adv-card-img-CT-2022.jpg'] },
+                            { title: 'HarvardX HLS4X: Bioethics', meta: 'Harvard University • 2021', subcat: 'Bioetyka', fileUrls: ['HLS4X-bioethics-law-med-repr-tech-gene-2021.jpg'] }
+                        ]
+                    },
+                    {
+                        id: 'nature',
+                        title: 'Szkolenia branżowe: arborystyka i pszczelarstwo',
+                        subtitle: 'Arboricultural Association • DendroArbo • Instytut Drzewa • Spinus',
+                        docs: [
+                            { title: 'AA: In the shade of the pine: Artists, writers and trees in America', meta: 'Arboricultural Association • 09.12.2026 • 1.5 CPD', subcat: 'Arborystyka', fileUrls: ['AA-art-writ-Ame-2026.jpg'] },
+                            { title: 'DendroArbo: Zrozumieć drzewa – nomenklatura botaniczna', meta: 'Warszawski Dendrolog • 31.03.2026 • 8 godz.', subcat: 'Arborystyka', fileUrls: ['dendroarbo-2026.jpg'] },
+                            { title: 'Instytut Drzewa: Zielonym do góry – jak sadzić drzewa', meta: 'Wrocław • 17.01.2023', subcat: 'Arborystyka', fileUrls: ['zielonym-instytut-drzewa-2023.jpg'] },
+                            { title: 'AA: The Aesthetic, Biological and Cultural Value of Trees', meta: 'Arboricultural Association • 21.12.2022 • 1.5 CPD', subcat: 'Arborystyka', fileUrls: ['AA-aesth-bio-cult-2022.jpg'] },
+                            { title: 'Certyfikowany Inspektor Drzew CID/564/2021', meta: '2021', subcat: 'Arborystyka', fileUrls: ['CID-cert-2021.jpg'] },
+                            { title: 'Spinus / UŚ: Analiza pyłkowa miodu', meta: 'Uniwersytet Śląski • 15.11.2025', subcat: 'Pszczelarstwo', fileUrls: ['analiz-pylk-2025.jpg'] }
+                        ]
+                    },
+                    {
+                        id: 'ling',
+                        title: 'Szkolenia z tłumaczeń ustnych i językoznawstwa',
+                        subtitle: 'Universiteit Leiden • PTWK • HarvardX • CDDiT UG',
+                        docs: [
+                            { title: 'Leiden Summer School in Languages and Linguistics 2025', meta: 'Universiteit Leiden • 8 ECTS', subcat: 'Językoznawstwo i redakcja', fileUrls: ['Leiden-SSLL-2025.jpg'] },
+                            { title: 'Leiden Summer School in Languages and Linguistics 2024', meta: 'Universiteit Leiden • 8 ECTS', subcat: 'Językoznawstwo i redakcja', fileUrls: ['Leiden-SSLL-2024.jpg'] },
+                            { title: 'Leiden Summer School in Languages and Linguistics 2023', meta: 'Universiteit Leiden • 8 ECTS', subcat: 'Językoznawstwo i redakcja', fileUrls: ['Leiden-SSLL-2023.jpg'] },
+                            { title: 'HarvardX DH101: Introduction to Digital Humanities', meta: 'Harvard University • 23.08.2022', subcat: 'Językoznawstwo i redakcja', fileUrls: ['DH101-digit-humanit-2022.jpg'] },
+                            { title: 'PTWK: Kurs kultury języka polskiego dla zaawansowanych', meta: '14 godz. • 07–08.05.2022', subcat: 'Językoznawstwo i redakcja', fileUrls: ['PTWK-kult-pol-zaaw-2022.jpg'] },
+                            { title: 'PTWK: Kurs kultury języka polskiego', meta: '16 godz. • 19–20.03.2022', subcat: 'Językoznawstwo i redakcja', fileUrls: ['PTWK-kult-pol-2022.jpg'] },
+                            { title: 'PTWK: Kurs redagowania tekstów tłumaczonych', meta: '14 godz. • 20–21.03.2021', subcat: 'Językoznawstwo i redakcja', fileUrls: ['PTWK-red-tlum-2021.jpg'] }
+                        ]
+                    }
+                ]
+            };
+            certificatesByLang.en = certificatesByLang.pl;
+
+            // Galeria realizacji z tłumaczeń ustnych
+            const oralGallery = [
+                { title: 'Program „Miecznik” – cięcie blach', meta: 'PGZ Stocznia Wojenna • Gdynia', img: 'miecznik-foto.jpg' },
+                { title: 'Forum Gospodarki Morskiej', meta: 'PPNT • Gdynia', img: 'magnolia-Ox-RadCam.jpg' }
+            ];
+
+            function renderCertificates() {
+                const grid = document.getElementById('certificates-grid');
+                if (!grid) return;
+                const cats = certificatesByLang[currentLang] || certificatesByLang.pl;
+                grid.innerHTML = cats.map((cat) => `
+                    <button type="button" data-cert-cat="${cat.id}" class="open-cert-cat-btn text-left p-6 rounded-2xl bg-white border border-oxford/10 shadow-boutique hover:border-gold hover:shadow-lg transition-all flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-ivory-warm text-oxford text-[11px] font-bold border border-oxford/10">${cat.docs.length} ${currentLang === 'en' ? 'items' : 'dok.'}</span>
+                            <h4 class="font-serif text-xl font-bold text-oxford leading-snug">${cat.title}</h4>
+                            <p class="text-xs text-ink-muted leading-relaxed">${cat.subtitle}</p>
+                        </div>
+                        <span class="text-xs font-bold text-gold-dark">${currentLang === 'en' ? 'Browse certificates →' : 'Przeglądaj certyfikaty →'}</span>
+                    </button>
+                `).join('');
+
+                grid.querySelectorAll('.open-cert-cat-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const cat = cats.find((c) => c.id === btn.dataset.certCat);
+                        if (cat) openCertModal(cat.title, cat.docs);
+                    });
+                });
+            }
+
+            function renderOralGallery() {
+                const grid = document.getElementById('oral-gallery-grid');
+                if (!grid) return;
+                grid.innerHTML = oralGallery.map((item) => `
+                    <div class="rounded-2xl overflow-hidden bg-oxford-light border border-gold/30 shadow-lg flex flex-col">
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-oxford-dark">
+                            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.style.opacity='0.25'">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-serif text-lg font-bold text-gold-light">${item.title}</h4>
+                            <p class="text-xs text-ivory/80 mt-0.5">${item.meta}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderActiveDoc() {
+                const body = document.getElementById('view-cert-body');
+                const counter = document.getElementById('view-cert-counter');
+                const select = document.getElementById('view-cert-select');
+                const meta = document.getElementById('view-cert-meta');
+                if (!body || !filteredDocs.length) {
+                    if (body) body.innerHTML = '<p class="text-sm text-ink-muted py-6">Brak dokumentów pasujących do filtra.</p>';
+                    return;
+                }
+                const doc = filteredDocs[activeDocIndex] || filteredDocs[0];
+                if (meta) meta.textContent = doc.meta || '';
+                if (counter) counter.textContent = `${activeDocIndex + 1} / ${filteredDocs.length}`;
+                if (select) select.value = String(activeDocIndex);
+
+                body.innerHTML = (doc.fileUrls || []).map((url) => {
+                    if (url.toLowerCase().endsWith('.pdf')) {
+                        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-oxford text-ivory text-sm font-bold hover:bg-oxford-light transition-all">Otwórz plik PDF: ${url} ↗</a>`;
+                    }
+                    return `<img src="${url}" alt="${doc.title}" class="max-w-full h-auto rounded-xl border border-oxford/15 shadow-md bg-white">`;
+                }).join('');
+            }
+
+            function updateFilteredDocs() {
+                const searchInput = document.getElementById('view-cert-search');
+                const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                filteredDocs = activeDocs.filter((d) => {
+                    const okCat = activeSubcat === 'all' || d.subcat === activeSubcat;
+                    const okQ = !q || d.title.toLowerCase().includes(q) || (d.meta || '').toLowerCase().includes(q);
+                    return okCat && okQ;
+                });
+                activeDocIndex = 0;
+
+                const select = document.getElementById('view-cert-select');
+                if (select) {
+                    select.innerHTML = filteredDocs.map((d, i) => `<option value="${i}">${i + 1}. ${d.title}</option>`).join('');
+                }
+                renderActiveDoc();
+            }
+
+            function openCertModal(title, docs) {
+                const modal = document.getElementById('view-cert-modal');
+                const titleEl = document.getElementById('view-cert-title');
+                const searchWrap = document.getElementById('view-cert-search-wrap');
+                const tabsWrap = document.getElementById('view-cert-tabs-wrap');
+                const subtabsWrap = document.getElementById('view-cert-subtabs');
+                if (!modal) return;
+
+                activeDocs = docs;
+                activeSubcat = 'all';
+                activeDocIndex = 0;
+                if (titleEl) titleEl.textContent = title;
+
+                const showNav = docs.length > 1;
+                if (searchWrap) searchWrap.classList.toggle('hidden', !showNav);
+                if (tabsWrap) tabsWrap.classList.toggle('hidden', !showNav);
+
+                const subcats = [...new Set(docs.map((d) => d.subcat).filter(Boolean))];
+                if (subtabsWrap) {
+                    if (subcats.length > 1) {
+                        subtabsWrap.classList.remove('hidden');
+                        subtabsWrap.innerHTML = [`<button type="button" data-subcat="all" class="px-3 py-1 rounded-lg text-xs font-bold bg-gold text-oxford-dark">Wszystkie (${docs.length})</button>`]
+                            .concat(subcats.map((sc) => `<button type="button" data-subcat="${sc}" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-oxford border border-oxford/15">${sc}</button>`))
+                            .join('');
+                        subtabsWrap.querySelectorAll('button').forEach((b) => {
+                            b.addEventListener('click', () => {
+                                activeSubcat = b.dataset.subcat;
+                                updateFilteredDocs();
+                            });
+                        });
+                    } else {
+                        subtabsWrap.classList.add('hidden');
+                        subtabsWrap.innerHTML = '';
+                    }
+                }
+
+                updateFilteredDocs();
+                modal.classList.remove('hidden');
+            }
+
+            function setLanguage(lang) {
+                currentLang = lang === 'en' ? 'en' : 'pl';
+                document.documentElement.lang = currentLang;
+                const dict = i18nData[currentLang];
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict && dict[key]) el.innerHTML = dict[key];
+                });
+                document.querySelectorAll('.lang-switch-btn').forEach((btn) => {
+                    const active = btn.dataset.langBtn === currentLang;
+                    btn.classList.toggle('bg-gold', active);
+                    btn.classList.toggle('text-oxford-dark', active);
+                    btn.classList.toggle('text-ivory/85', !active);
+                });
+                renderCertificates();
+                renderOralGallery();
+            }
+
+            // Obsługa zdarzeń po załadowaniu DOM
+            document.addEventListener('DOMContentLoaded', () => {
+                const yearEl = document.getElementById('current-year');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+                // Przełącznik języka PL/EN
+                document.querySelectorAll('.lang-switch-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
+                });
+
+                // Menu mobilne
+                const menuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (menuBtn && mobileMenu) {
+                    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                    mobileMenu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+                }
+
+                // Przyciski dyplomów w kafelkach kwalifikacji
+                document.querySelectorAll('.open-qual-doc-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const doc = qualDocs[btn.dataset.qualDoc];
+                        if (doc) openCertModal(doc.title, [doc]);
+                    });
+                });
+
+                // Zakładki oferty
+                document.querySelectorAll('.offer-tab-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const tab = btn.dataset.offerTab;
+                        document.querySelectorAll('.offer-tab-btn').forEach((b) => {
+                            const active = b === btn;
+                            b.classList.toggle('bg-gold', active);
+                            b.classList.toggle('text-oxford-dark', active);
+                            b.classList.toggle('bg-oxford-light', !active);
+                            b.classList.toggle('text-ivory', !active);
+                        });
+                        document.querySelectorAll('.offer-panel').forEach((p) => p.classList.add('hidden'));
+                        const panel = document.getElementById(`offer-panel-${tab}`);
+                        if (panel) panel.classList.remove('hidden');
+                    });
+                });
+
+                // Akordeon FAQ
+                document.querySelectorAll('.faq-toggle').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const item = btn.closest('.faq-item');
+                        if (item) item.classList.toggle('open');
+                    });
+                });
+
+                // Nawigacja w oknie podglądu certyfikatów
+                const prevBtn = document.getElementById('view-cert-prev');
+                const nextBtn = document.getElementById('view-cert-next');
+                const selectEl = document.getElementById('view-cert-select');
+                const searchEl = document.getElementById('view-cert-search');
+                if (prevBtn) prevBtn.addEventListener('click', () => { if (filteredDocs.length) { activeDocIndex = (activeDocIndex - 1 + filteredDocs.length) % filteredDocs.length; renderActiveDoc(); } });
+                if (nextBtn) nextBtn.addEventListener('click', () => { if (filteredDocs.length) { activeDocIndex = (activeDocIndex + 1) % filteredDocs.length; renderActiveDoc(); } });
+                if (selectEl) selectEl.addEventListener('change', (e) => { activeDocIndex = Number(e.target.value) || 0; renderActiveDoc(); });
+                if (searchEl) searchEl.addEventListener('input', updateFilteredDocs);
+
+                // Zamykanie modali
+                document.querySelectorAll('.close-modal').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const modal = btn.closest('.fixed');
+                        if (modal) modal.classList.add('hidden');
+                    });
+                });
+                document.querySelectorAll('.open-privacy-modal').forEach((btn) => {
+                    btn.addEventListener('click', () => document.getElementById('privacy-modal')?.classList.remove('hidden'));
+                });
+
+                // Inicjalizacja
+                setLanguage('pl');
+            });
+        })();
+    </script>
+</body>
+</html>
