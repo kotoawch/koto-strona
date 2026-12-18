@@ -1266,32 +1266,44 @@
                 const modal = document.getElementById('view-cert-modal');
                 const titleEl = document.getElementById('view-cert-title');
                 const searchWrap = document.getElementById('view-cert-search-wrap');
+                const searchInput = document.getElementById('view-cert-search');
                 const tabsWrap = document.getElementById('view-cert-tabs-wrap');
                 const subtabsWrap = document.getElementById('view-cert-subtabs');
                 if (!modal) return;
 
-                activeDocs = docs;
+                activeDocs = Array.isArray(docs) ? docs : [];
                 activeSubcat = 'all';
                 activeDocIndex = 0;
-                if (titleEl) titleEl.textContent = title;
+                if (titleEl) titleEl.textContent = title || 'Podgląd dokumentu';
+                if (searchInput) searchInput.value = '';
 
-                const showNav = docs.length > 1;
+                const showNav = activeDocs.length > 1;
                 if (searchWrap) searchWrap.classList.toggle('hidden', !showNav);
                 if (tabsWrap) tabsWrap.classList.toggle('hidden', !showNav);
 
-                const subcats = [...new Set(docs.map((d) => d.subcat).filter(Boolean))];
+                const subcats = [...new Set(activeDocs.map((d) => d.subcat).filter(Boolean))];
                 if (subtabsWrap) {
                     if (subcats.length > 1) {
                         subtabsWrap.classList.remove('hidden');
-                        subtabsWrap.innerHTML = [`<button type="button" data-subcat="all" class="px-3 py-1 rounded-lg text-xs font-bold bg-gold text-oxford-dark">Wszystkie (${docs.length})</button>`]
-                            .concat(subcats.map((sc) => `<button type="button" data-subcat="${sc}" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-oxford border border-oxford/15">${sc}</button>`))
-                            .join('');
-                        subtabsWrap.querySelectorAll('button').forEach((b) => {
-                            b.addEventListener('click', () => {
-                                activeSubcat = b.dataset.subcat;
-                                updateFilteredDocs();
+                        const renderSubtabs = () => {
+                            subtabsWrap.innerHTML = [
+                                `<button type="button" data-subcat="all" class="px-3 py-1 rounded-lg text-xs font-bold transition-all ${activeSubcat === 'all' ? 'bg-gold text-oxford-dark shadow-sm' : 'bg-white text-oxford border border-oxford/15 hover:bg-ivory-warm'}">${currentLang === 'en' ? 'All' : 'Wszystkie'} (${activeDocs.length})</button>`
+                            ].concat(
+                                subcats.map((sc) => {
+                                    const count = activeDocs.filter((d) => d.subcat === sc).length;
+                                    const isActive = activeSubcat === sc;
+                                    return `<button type="button" data-subcat="${sc}" class="px-3 py-1 rounded-lg text-xs font-bold transition-all ${isActive ? 'bg-gold text-oxford-dark shadow-sm' : 'bg-white text-oxford border border-oxford/15 hover:bg-ivory-warm'}">${sc} (${count})</button>`;
+                                })
+                            ).join('');
+                            subtabsWrap.querySelectorAll('button').forEach((b) => {
+                                b.addEventListener('click', () => {
+                                    activeSubcat = b.dataset.subcat || 'all';
+                                    renderSubtabs();
+                                    updateFilteredDocs();
+                                });
                             });
-                        });
+                        };
+                        renderSubtabs();
                     } else {
                         subtabsWrap.classList.add('hidden');
                         subtabsWrap.innerHTML = '';
@@ -1320,81 +1332,135 @@
                 renderOralGallery();
             }
 
-            // Obsługa zdarzeń po załadowaniu DOM
-            document.addEventListener('DOMContentLoaded', () => {
-                const yearEl = document.getElementById('current-year');
-                if (yearEl) yearEl.textContent = new Date().getFullYear();
+            function initApp() {
+                try {
+                    const yearEl = document.getElementById('current-year');
+                    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-                // Przełącznik języka PL/EN
-                document.querySelectorAll('.lang-switch-btn').forEach((btn) => {
-                    btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
-                });
-
-                // Menu mobilne
-                const menuBtn = document.getElementById('mobile-menu-btn');
-                const mobileMenu = document.getElementById('mobile-menu');
-                if (menuBtn && mobileMenu) {
-                    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-                    mobileMenu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-                }
-
-                // Przyciski dyplomów w kafelkach kwalifikacji
-                document.querySelectorAll('.open-qual-doc-btn').forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        const doc = qualDocs[btn.dataset.qualDoc];
-                        if (doc) openCertModal(doc.title, [doc]);
+                    // Przełącznik języka PL/EN
+                    document.querySelectorAll('.lang-switch-btn').forEach((btn) => {
+                        btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
                     });
-                });
 
-                // Zakładki oferty
-                document.querySelectorAll('.offer-tab-btn').forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        const tab = btn.dataset.offerTab;
-                        document.querySelectorAll('.offer-tab-btn').forEach((b) => {
-                            const active = b === btn;
-                            b.classList.toggle('bg-gold', active);
-                            b.classList.toggle('text-oxford-dark', active);
-                            b.classList.toggle('bg-oxford-light', !active);
-                            b.classList.toggle('text-ivory', !active);
+                    // Menu mobilne
+                    const menuBtn = document.getElementById('mobile-menu-btn');
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (menuBtn && mobileMenu) {
+                        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                        mobileMenu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+                    }
+
+                    // Przyciski dyplomów w kafelkach kwalifikacji
+                    document.querySelectorAll('.open-qual-doc-btn').forEach((btn) => {
+                        btn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const docKey = btn.dataset.qualDoc;
+                            const doc = qualDocs[docKey];
+                            if (doc) openCertModal(doc.title, [doc]);
                         });
-                        document.querySelectorAll('.offer-panel').forEach((p) => p.classList.add('hidden'));
-                        const panel = document.getElementById(`offer-panel-${tab}`);
-                        if (panel) panel.classList.remove('hidden');
                     });
-                });
 
-                // Akordeon FAQ
-                document.querySelectorAll('.faq-toggle').forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        const item = btn.closest('.faq-item');
-                        if (item) item.classList.toggle('open');
+                    // Zakładki oferty
+                    document.querySelectorAll('.offer-tab-btn').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const tab = btn.dataset.offerTab;
+                            document.querySelectorAll('.offer-tab-btn').forEach((b) => {
+                                const active = b === btn;
+                                b.classList.toggle('bg-gold', active);
+                                b.classList.toggle('text-oxford-dark', active);
+                                b.classList.toggle('bg-oxford-light', !active);
+                                b.classList.toggle('text-ivory', !active);
+                            });
+                            document.querySelectorAll('.offer-panel').forEach((p) => {
+                                p.classList.add('hidden');
+                                p.classList.remove('grid');
+                            });
+                            const panel = document.getElementById(`offer-panel-${tab}`);
+                            if (panel) {
+                                panel.classList.remove('hidden');
+                                if (tab !== 'ustne') panel.classList.add('grid');
+                            }
+                        });
                     });
-                });
 
-                // Nawigacja w oknie podglądu certyfikatów
-                const prevBtn = document.getElementById('view-cert-prev');
-                const nextBtn = document.getElementById('view-cert-next');
-                const selectEl = document.getElementById('view-cert-select');
-                const searchEl = document.getElementById('view-cert-search');
-                if (prevBtn) prevBtn.addEventListener('click', () => { if (filteredDocs.length) { activeDocIndex = (activeDocIndex - 1 + filteredDocs.length) % filteredDocs.length; renderActiveDoc(); } });
-                if (nextBtn) nextBtn.addEventListener('click', () => { if (filteredDocs.length) { activeDocIndex = (activeDocIndex + 1) % filteredDocs.length; renderActiveDoc(); } });
-                if (selectEl) selectEl.addEventListener('change', (e) => { activeDocIndex = Number(e.target.value) || 0; renderActiveDoc(); });
-                if (searchEl) searchEl.addEventListener('input', updateFilteredDocs);
-
-                // Zamykanie modali
-                document.querySelectorAll('.close-modal').forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        const modal = btn.closest('.fixed');
-                        if (modal) modal.classList.add('hidden');
+                    // Akordeon FAQ
+                    document.querySelectorAll('.faq-toggle').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const item = btn.closest('.faq-item');
+                            if (item) item.classList.toggle('open');
+                        });
                     });
-                });
-                document.querySelectorAll('.open-privacy-modal').forEach((btn) => {
-                    btn.addEventListener('click', () => document.getElementById('privacy-modal')?.classList.remove('hidden'));
-                });
 
-                // Inicjalizacja
-                setLanguage('pl');
-            });
+                    // Podgląd nazw wybranych plików i zdjęć z aparatu w formularzu wyceny
+                    const fileInput = document.getElementById('form-input-file');
+                    const camInput = document.getElementById('form-input-camera');
+                    const fileStatus = document.getElementById('form-file-status');
+                    const updateFileStatus = () => {
+                        if (!fileStatus) return;
+                        const names = [];
+                        if (fileInput && fileInput.files) {
+                            for (const f of fileInput.files) names.push(f.name);
+                        }
+                        if (camInput && camInput.files) {
+                            for (const f of camInput.files) names.push(f.name || 'zdjecie-dokumentu.jpg');
+                        }
+                        if (names.length) {
+                            fileStatus.textContent = (currentLang === 'en' ? 'Attached: ' : 'Załączono: ') + names.join(', ');
+                            fileStatus.classList.remove('hidden');
+                        } else {
+                            fileStatus.classList.add('hidden');
+                        }
+                    };
+                    if (fileInput) fileInput.addEventListener('change', updateFileStatus);
+                    if (camInput) camInput.addEventListener('change', updateFileStatus);
+
+                    // Nawigacja w oknie podglądu certyfikatów
+                    const prevBtn = document.getElementById('view-cert-prev');
+                    const nextBtn = document.getElementById('view-cert-next');
+                    const selectEl = document.getElementById('view-cert-select');
+                    const searchEl = document.getElementById('view-cert-search');
+                    if (prevBtn) prevBtn.addEventListener('click', () => { if (filteredDocs.length) { activeDocIndex = (activeDocIndex - 1 + filteredDocs.length) % filteredDocs.length; renderActiveDoc(); } });
+                    if (nextBtn) nextBtn.addEventListener('click', () => { if (filteredDocs.length) { activeDocIndex = (activeDocIndex + 1) % filteredDocs.length; renderActiveDoc(); } });
+                    if (selectEl) selectEl.addEventListener('change', (e) => { activeDocIndex = Number(e.target.value) || 0; renderActiveDoc(); });
+                    if (searchEl) searchEl.addEventListener('input', updateFilteredDocs);
+
+                    // Zamykanie modali (przycisk ×, kliknięcie w tło oraz klawisz Escape)
+                    document.querySelectorAll('.close-modal').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const modal = btn.closest('.fixed');
+                            if (modal) modal.classList.add('hidden');
+                        });
+                    });
+                    ['view-cert-modal', 'privacy-modal'].forEach((id) => {
+                        const m = document.getElementById(id);
+                        if (m) {
+                            m.addEventListener('click', (e) => {
+                                if (e.target === m) m.classList.add('hidden');
+                            });
+                        }
+                    });
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            document.getElementById('view-cert-modal')?.classList.add('hidden');
+                            document.getElementById('privacy-modal')?.classList.add('hidden');
+                        }
+                    });
+                    document.querySelectorAll('.open-privacy-modal').forEach((btn) => {
+                        btn.addEventListener('click', () => document.getElementById('privacy-modal')?.classList.remove('hidden'));
+                    });
+
+                    // Inicjalizacja
+                    setLanguage('pl');
+                } catch (err) {
+                    console.error('Błąd inicjalizacji strony:', err);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
         })();
     </script>
 </body>
