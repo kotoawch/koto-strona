@@ -238,6 +238,63 @@
                     </div>
                 </div>
 
+                <!-- Prawa kolumna: Ramka portretowa -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="hidden sm:block absolute -inset-3 rounded-3xl border border-gold/65 bg-ivory-warm translate-x-2.5 translate-y-2.5 pointer-events-none"></div>
+                        <div class="relative rounded-2xl overflow-hidden bg-oxford shadow-portrait border-2 border-gold/80">
+                            <div class="aspect-[4/5] w-full overflow-hidden bg-oxford-dark relative">
+                                <img id="hero-portrait-image" src="miecznik-foto.jpg" alt="Adriana Wacewicz-Chorosz, MSc — Centrum Języków Obcych i Tłumaczeń KOTO" class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]" onerror="this.style.display='none'; document.getElementById('portrait-fallback').classList.remove('hidden');">
+                                <div id="portrait-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-oxford to-oxford-dark">
+                                    <svg class="w-28 h-28 mb-5 text-gold-light" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="60" cy="60" r="56" fill="#19345A" stroke="#D4AF37" stroke-width="2.5"/>
+                                        <circle cx="60" cy="45" r="18" stroke="#D4AF37" stroke-width="2"/>
+                                        <path d="M28 96C33 78 45 71 60 71C75 71 87 78 92 96" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                                        <text x="60" y="51" text-anchor="middle" fill="#FAF8F5" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="700">AW</text>
+                                    </svg>
+                                    <span class="px-3 py-1 rounded-full bg-gold/20 text-gold-light text-[11px] font-bold uppercase tracking-widest mb-3">Tłumacz Przysięgły Języka Angielskiego</span>
+                                    <p class="font-serif text-2xl font-semibold text-ivory">Adriana Wacewicz-Chorosz, MSc</p>
+                                    <p class="text-xs text-ivory/75 mt-2 max-w-xs leading-relaxed">Centrum Języków Obcych i Tłumaczeń KOTO • University of Oxford • CIOL MCIL CL</p>
+                                </div>
+                            </div>
+                            <div class="bg-oxford text-ivory px-5 py-4 border-t border-gold/45 flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-gold-light">Adriana Wacewicz-Chorosz, MSc</p>
+                                    <p data-i18n="hero.portraitCaption" class="text-xs text-ivory/85 mt-0.5">Tłumacz Przysięgły i Ustny Języka Angielskiego</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/40 text-[11px] font-semibold text-gold-light shrink-0">EN ↔ PL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. O MNIE -->
+    <section id="o-mnie" class="py-20 lg:py-24 bg-ivory-warm border-y border-oxford/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+                <span data-i18n="about.kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Wykształcenie, uprawnienia i dyplomy</span>
+                <h2 data-i18n="about.title" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-oxford leading-tight">O mnie – Kwalifikacje i Doświadczenie</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto"></div>
+                <p data-i18n="about.lead" class="text-sm sm:text-base text-ink-muted pt-1 leading-relaxed">Łączę uprawnienia tłumacza przysięgłego i doświadczenie tłumacza konferencyjnego ze stopniem naukowym Uniwersytetu Oksfordzkiego oraz kwalifikacjami technicznymi i naukowymi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+                <div class="p-6 sm:p-7 rounded-2xl bg-white border border-oxford/10 shadow-boutique space-y-2.5 flex flex-col justify-between">
+                    <div class="space-y-2.5">
+                        <span data-i18n="qual.card1Kicker" class="text-xs font-bold uppercase tracking-wider text-gold-dark">Uprawnienia państwowe</span>
+                        <h3 data-i18n="qual.card1Title" class="font-serif text-2xl font-bold text-oxford">Tłumacz Przysięgły nr TP/118/20</h3>
+                        <p data-i18n="qual.card1Body" class="text-sm text-ink-muted leading-relaxed"><strong class="text-oxford">Wpis na listę tłumaczy przysięgłych</strong> prowadzoną przez Ministra Sprawiedliwości (język angielski). Tłumaczenia poświadczone oraz ustne sądowe, urzędowe i notarialne.</p>
+                    </div>
+                    <div class="pt-3 flex flex-wrap gap-2">
+                        <a href="https://arch-bip.ms.gov.pl/pl/rejestry-i-ewidencje/tlumacze-przysiegli/lista-tlumaczy-przysieglych/translator,11730.html" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-oxford hover:bg-oxford-light text-ivory text-xs font-bold transition-all inline-flex items-center gap-1.5">
+                            <span data-i18n="qual.card1Btn">Wpis na liście Ministra Sprawiedliwości (TP/118/20)</span><span>↗</span>
+                        </a>
+                    </div>
+                </div>
+
                 <div class="p-6 sm:p-7 rounded-2xl bg-white border border-oxford/10 shadow-boutique space-y-2.5 flex flex-col justify-between">
                     <div class="space-y-2.5">
                         <span data-i18n="qual.card2Kicker" class="text-xs font-bold uppercase tracking-wider text-gold-dark">Wykształcenie wyższe</span>
@@ -571,49 +628,6 @@
                         <div>
                             <label data-i18n="form.lblMsg" class="block text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Wiadomość / preferowany sposób odbioru</label>
                             <textarea id="form-input-msg" name="message" rows="3" placeholder="Np. Akt urodzenia oraz dyplom ukończenia studiów, odbiór w Rumi lub wysyłka..." class="w-full px-4 py-3 rounded-xl border border-oxford/20 bg-ivory/50 text-sm focus:outline-none focus:border-gold"></textarea>
-                        </div>
-                            <div>
-                                <label data-i18n="form.lblEmail" class="block text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Adres e-mail *</label>
-                                <input id="form-input-email" type="email" required placeholder="jan@firma.pl" class="w-full px-4 py-3 rounded-xl border border-oxford/20 bg-ivory/50 text-sm focus:outline-none focus:border-gold">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label data-i18n="form.lblType" class="block text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Rodzaj tłumaczenia</label>
-                                <select id="form-select-type" class="w-full px-4 py-3 rounded-xl border border-oxford/20 bg-ivory/50 text-sm text-oxford focus:outline-none focus:border-gold">
-                                    <option data-i18n="form.optType1">Tłumaczenie poświadczone (tzw. przysięgłe)</option>
-                                    <option data-i18n="form.optType2">Tłumaczenie specjalistyczne pisemne</option>
-                                    <option data-i18n="form.optType3">Tłumaczenie ustne (konferencyjne / sądowe / notarialne)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label data-i18n="form.lblLang" class="block text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Kierunek językowy</label>
-                                <select id="form-select-lang" class="w-full px-4 py-3 rounded-xl border border-oxford/20 bg-ivory/50 text-sm text-oxford focus:outline-none focus:border-gold">
-                                    <option data-i18n="form.optLang1">Polski → Angielski (PL → EN)</option>
-                                    <option data-i18n="form.optLang2">Angielski → Polski (EN → PL)</option>
-                                    <option data-i18n="form.optLang3">Oba kierunki (EN ↔ PL)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label data-i18n="form.lblFile" class="block text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Załącz dokument do wyceny (PDF, JPG, DOCX)</label>
-                            <div class="flex flex-col sm:flex-row gap-2.5">
-                                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-oxford/35 bg-ivory/40 hover:bg-ivory-warm text-xs font-bold text-oxford transition-all">
-                                    <span>📄</span>
-                                    <span data-i18n="form.btnPickFile">Wybierz plik (PDF, JPG, DOCX)</span>
-                                    <input id="form-input-file" type="file" multiple accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden">
-                                </label>
-                                <label class="sm:w-auto cursor-pointer flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-oxford hover:bg-oxford-light text-gold-light text-xs font-bold border border-gold/50 transition-all shadow-sm">
-                                    <span>📷</span>
-                                    <span data-i18n="form.btnTakePhoto">Zrób zdjęcie dokumentu</span>
-                                    <input id="form-input-camera" type="file" accept="image/*" capture="environment" class="hidden">
-                                </label>
-                            </div>
-                            <p id="form-file-status" class="hidden mt-1.5 text-xs font-medium text-oxford bg-ivory-warm px-3 py-1.5 rounded-lg border border-oxford/15"></p>
-                        </div>
-                        <div>
-                            <label data-i18n="form.lblMsg" class="block text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Wiadomość / preferowany sposób odbioru</label>
-                            <textarea id="form-input-msg" rows="3" placeholder="Np. Akt urodzenia oraz dyplom ukończenia studiów, odbiór w Rumi lub wysyłka..." class="w-full px-4 py-3 rounded-xl border border-oxford/20 bg-ivory/50 text-sm focus:outline-none focus:border-gold"></textarea>
                         </div>
                         <div class="flex items-start gap-2.5 pt-1">
                             <input id="rodo-consent" type="checkbox" required class="mt-1 rounded border-oxford/30 text-oxford focus:ring-gold">
